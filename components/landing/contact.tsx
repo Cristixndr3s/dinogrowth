@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Mail, Phone, MapPin, Send } from "lucide-react"
 import { useState } from "react"
+import { sendGAEvent } from "@next/third-parties/google"
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -28,6 +29,11 @@ export function Contact() {
 
       if (res.ok) {
         setStatus("success")
+        // Conversión: solo cuenta cuando el correo se envió de verdad.
+        sendGAEvent("event", "generate_lead", {
+          form_name: "contacto",
+          page_path: window.location.pathname,
+        })
         setFormData({ name: "", email: "", phone: "", message: "" })
       } else {
         setStatus("error")

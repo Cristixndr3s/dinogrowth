@@ -3,6 +3,7 @@ import { Lexend_Deca } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import Script from 'next/script'
+import { ConversionTracking } from '@/components/analytics/conversion-tracking'
 import './globals.css'
 
 const lexendDeca = Lexend_Deca({ 
@@ -87,6 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         )}
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && <ConversionTracking />}
       </body>
       {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId="G-9R1W10WJ99" />}
     </html>
