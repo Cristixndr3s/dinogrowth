@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation"
 import { servicesData } from "@/lib/services"
 import { ServicePageClient } from "@/components/servicios/service-page-client"
+import { getAllPosts } from "@/lib/blog"
+import { JsonLd } from "@/components/seo/json-ld"
+import { ORG_ID, SERVICE_CATEGORIES, SITE_URL, breadcrumbSchema, faqSchema } from "@/lib/seo"
 
 
 const seoMeta: Record<string, { title: string; description: string }> = {
@@ -38,6 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: meta.title,
     description: meta.description,
+    alternates: { canonical: `/servicios/${slug}` },
     openGraph: {
       title: meta.title,
       description: meta.description,
@@ -58,6 +62,42 @@ export async function generateStaticParams() {
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  if (!servicesData[slug]) notFound()
-  return <ServicePageClient slug={slug} />
+  const service = servicesData[slug]
+  if (!service) notFound()
+
+  // Enlazado interno servicio → blog: las guías de los temas que alimentan este servicio.
+  const categories = SERVICE_CATEGORIES[slug] ?? []
+  const relatedPosts = getAllPosts()
+    .filter((p) => categories.includes(p.category))
+    .slice(0, 3)
+    .map(({ slug, title, excerpt, category }) => ({ slug, title, excerpt, category }))
+
+  const meta = seoMeta[slug] ?? { title: service.title, description: service.subtitle }
+  const url = `${SITE_URL}/servicios/${slug}`
+  const schemas: object[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: service.title,
+      description: meta.description,
+      url,
+      serviceType: service.title,
+      provider: { "@id": ORG_ID },
+      areaServed: { "@type": "Country", name: "Colombia" },
+      inLanguage: "es-CO",
+    },
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: service.title, path: `/servicios/${slug}` },
+    ]),
+  ]
+  if (service.faqs?.length) schemas.push(faqSchema(service.faqs.map((f) => ({ q: f.question, a: f.answer }))))
+
+  return (
+    <>
+      <JsonLd data={schemas} />
+      <ServicePageClient slug={slug} relatedPosts={relatedPosts} />
+    </>
+  )
 }

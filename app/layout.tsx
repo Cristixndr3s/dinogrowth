@@ -4,6 +4,8 @@ import { Analytics } from '@vercel/analytics/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import Script from 'next/script'
 import { ConversionTracking } from '@/components/analytics/conversion-tracking'
+import { JsonLd } from '@/components/seo/json-ld'
+import { organizationSchema, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
 const lexendDeca = Lexend_Deca({ 
@@ -77,6 +79,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         )}
       </head>
       <body className={`${lexendDeca.variable} font-sans antialiased`}>
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {process.env.NODE_ENV === 'production' && (
           <noscript>
             <iframe

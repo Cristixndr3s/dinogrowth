@@ -190,7 +190,9 @@ const ServiceVisual = ({ slug }: { slug: string }) => {
 
 // --- Page ---
 
-export function ServicePageClient({ slug }: { slug: string }) {
+type RelatedPost = { slug: string; title: string; excerpt: string; category: string }
+
+export function ServicePageClient({ slug, relatedPosts = [] }: { slug: string; relatedPosts?: RelatedPost[] }) {
   const service = servicesData[slug]
   if (!service) return notFound()
   return (
@@ -360,6 +362,24 @@ export function ServicePageClient({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+
+      {relatedPosts.length > 0 && (
+        <section className="py-20 border-t border-white/5">
+          <div className="container mx-auto px-6 max-w-6xl">
+            <h2 className="text-3xl font-bold text-white mb-10">Guías relacionadas</h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {relatedPosts.map((post) => (
+                <a key={post.slug} href={`/blog/${post.slug}`}
+                  className="block p-6 rounded-2xl bg-card/30 border border-white/5 hover:border-primary/30 transition-colors group">
+                  <span className="text-xs uppercase tracking-wide text-primary">{post.category}</span>
+                  <h3 className="mt-2 text-lg font-bold text-white group-hover:text-primary transition-colors">{post.title}</h3>
+                  <p className="mt-2 text-sm text-white/60 line-clamp-3">{post.excerpt}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="contacto" className="py-20 md:py-32 container mx-auto px-6">
         <div className="bg-gradient-to-br from-primary to-primary/80 rounded-[2.5rem] p-12 md:p-20 text-center relative overflow-hidden">

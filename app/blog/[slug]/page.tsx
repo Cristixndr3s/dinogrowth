@@ -7,6 +7,9 @@ import remarkGfm from "remark-gfm"
 import { Header } from "@/components/landing/header"
 import { Footer } from "@/components/landing/footer"
 import { getAllPosts, getPostBySlug } from "@/lib/blog"
+import { servicesData } from "@/lib/services"
+import { JsonLd } from "@/components/seo/json-ld"
+import { BRAND, CATEGORY_SERVICE, ORG_ID, SITE_URL, breadcrumbSchema, faqSchema } from "@/lib/seo"
 
 const categoryColors: Record<string, string> = {
   "Presencia Digital": "bg-blue-500/20 text-blue-400",
@@ -24,11 +27,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: frontmatter.title,
     description: frontmatter.excerpt || frontmatter.description,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title: frontmatter.title,
       description: frontmatter.excerpt || frontmatter.description,
       type: 'article',
       publishedTime: frontmatter.date,
+      modifiedTime: frontmatter.updated || frontmatter.date,
       url: `https://dinogrowth.com/blog/${slug}`,
       images: frontmatter.image ? [{ url: frontmatter.image, width: 1200, height: 630 }] : [{ url: '/og-image.jpg' }],
     },
@@ -52,11 +57,45 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) notFound()
 
   const { frontmatter, content } = post
-  const allPosts = getAllPosts()
-  const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3)
+  const allPosts = getAllPosts().filter((p) => p.slug !== slug)
+  // Relacionados: primero los del mismo tema, luego los más recientes.
+  const relatedPosts = [
+    ...allPosts.filter((p) => p.category === frontmatter.category),
+    ...allPosts.filter((p) => p.category !== frontmatter.category),
+  ].slice(0, 3)
+
+  const serviceSlug = CATEGORY_SERVICE[frontmatter.category]
+  const service = serviceSlug ? servicesData[serviceSlug] : undefined
+  const url = `${SITE_URL}/blog/${slug}`
+  const image = `${SITE_URL}${frontmatter.image || "/og-image.jpg"}`
+
+  const schemas: object[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: frontmatter.title,
+      description: frontmatter.excerpt,
+      image,
+      datePublished: frontmatter.date,
+      dateModified: frontmatter.updated || frontmatter.date,
+      inLanguage: "es-CO",
+      articleSection: frontmatter.category,
+      mainEntityOfPage: url,
+      author: { "@type": "Organization", "@id": ORG_ID, name: BRAND.name, url: SITE_URL },
+      publisher: { "@type": "Organization", "@id": ORG_ID, name: BRAND.name, logo: { "@type": "ImageObject", url: BRAND.logo } },
+    },
+    breadcrumbSchema([
+      { name: "Inicio", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: frontmatter.title, path: `/blog/${slug}` },
+    ]),
+  ]
+  if (frontmatter.faq?.length) schemas.push(faqSchema(frontmatter.faq))
 
   return (
     <main className="min-h-screen bg-background overflow-x-hidden">
+      <JsonLd data={schemas} />
       <Header />
 
       {/* Hero */}
@@ -85,7 +124,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </div>
               <span className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                {frontmatter.date}
+                {frontmatter.updated ? `Actualizado: ${frontmatter.updated}` : frontmatter.date}
               </span>
               <span className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
@@ -126,6 +165,37 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {/* MDX Content */}
             <article className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-p:text-white/80 prose-li:text-white/80 prose-strong:text-white prose-a:text-primary prose-hr:border-white/10 prose-th:text-white prose-td:text-white/80">
               <MDXRemote source={content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+
+              {frontmatter.faq?.length ? (
+                <section aria-labelledby="faq" className="not-prose mt-16">
+                  <h2 id="faq" className="text-2xl md:text-3xl font-bold text-white mb-6">Preguntas frecuentes</h2>
+                  <div className="space-y-4">
+                    {frontmatter.faq.map(({ q, a }) => (
+                      <details key={q} className="group rounded-2xl border border-[#009ded22] bg-card/50 p-5 open:border-primary/30">
+                        <summary className="cursor-pointer list-none text-lg font-medium text-white flex justify-between gap-4">
+                          {q}
+                          <span className="text-primary transition-transform group-open:rotate-45">+</span>
+                        </summary>
+                        <p className="mt-3 text-white/80 leading-relaxed">{a}</p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+
+              {service && serviceSlug ? (
+                <aside className="not-prose mt-16 rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/15 to-card/80 p-8">
+                  <p className="text-sm uppercase tracking-wide text-primary mb-2">Servicio relacionado</p>
+                  <h2 className="text-2xl font-bold text-white mb-3">{service.title}</h2>
+                  <p className="text-white/70 mb-6 leading-relaxed">{service.description}</p>
+                  <Link
+                    href={`/servicios/${serviceSlug}`}
+                    className="inline-block px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors"
+                  >
+                    Conoce el servicio de {service.title}
+                  </Link>
+                </aside>
+              ) : null}
             </article>
 
             {/* Sidebar */}

@@ -4,6 +4,7 @@ import { Header } from "@/components/landing/header"
 export const metadata: Metadata = {
   title: 'Dinogrowth | Sitios Web Profesionales en Días con IA — Desde $600k',
   description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software en 3 a 7 días usando IA. Para pymes y emprendedores en Colombia. Desde $600.000 COP.',
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Tu sitio web profesional listo en días — Dinogrowth Colombia',
     description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software en 3 a 7 días usando IA. Para pymes y emprendedores en Colombia. Desde $600.000 COP.',

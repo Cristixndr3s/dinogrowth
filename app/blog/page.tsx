@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Blog — Diseño Web, SEO e IA para Negocios en Colombia',
   description: 'Guías, estrategias y casos reales sobre diseño web, SEO, e-commerce e inteligencia artificial para pymes y emprendedores colombianos.',
+  alternates: { canonical: '/blog' },
   openGraph: {
     title: 'Blog — Diseño Web, SEO e IA para Negocios en Colombia',
     description: 'Guías, estrategias y casos reales sobre diseño web, SEO, e-commerce e inteligencia artificial para pymes y emprendedores colombianos.',

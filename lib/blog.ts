@@ -8,6 +8,8 @@ export type Post = {
   slug: string
   title: string
   excerpt: string
+  /** Alternativa a `excerpt` para la meta descripción (legado). */
+  description?: string
   date: string
   readTime: string
   category: string
@@ -15,6 +17,10 @@ export type Post = {
   author: string
   authorRole: string
   featured?: boolean
+  /** Fecha de la última actualización real del contenido (AAAA-MM-DD). */
+  updated?: string
+  /** Preguntas frecuentes: se muestran al final del artículo y se publican como FAQPage. */
+  faq?: { q: string; a: string }[]
 }
 
 export function getAllPosts(): Post[] {
