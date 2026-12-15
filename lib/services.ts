@@ -1,9 +1,9 @@
-import { 
-  Layout, 
-  Code2, 
-  Rocket, 
-  ShoppingCart, 
-  ShieldCheck, 
+import {
+  Layout,
+  Code2,
+  Rocket,
+  ShoppingCart,
+  ShieldCheck,
   Search,
   Zap,
   Target,
@@ -13,11 +13,16 @@ import {
 
 export type ServiceDetail = {
   slug: string
+  /** Nombre corto del servicio (cajas de servicio en el blog, llms.txt). */
   title: string
+  /** H1 de la página de servicio; si falta se usa `title`. */
+  h1?: string
   subtitle: string
   description: string
   icon: any
   heroImage?: string
+  /** "En pocas palabras": párrafos de respuesta directa (texto rastreable para Google y buscadores con IA). */
+  intro?: string[]
   problems: {
     title: string
     description: string
@@ -41,511 +46,681 @@ export type ServiceDetail = {
     question: string
     answer: string
   }[]
+  /** Guías del blog escogidas a mano para este servicio (en orden). */
+  relatedSlugs?: string[]
 }
 
 export const servicesData: Record<string, ServiceDetail> = {
   "sitios-web": {
     slug: "sitios-web",
-    title: "Sitios Web de Alto Impacto",
-    subtitle: "Tu oficina virtual 24/7 diseñada para convertir visitantes en clientes.",
-    description: "No solo construimos páginas, creamos activos digitales que proyectan autoridad y maximizan la conversión usando inteligencia artificial.",
+    title: "Diseño de páginas web",
+    h1: "Diseño de páginas web en Colombia, listas en 5 días hábiles",
+    subtitle: "Tu página web profesional, rápida y lista para recibir clientes por WhatsApp. Desde $600.000 COP. Sin sorpresas en el precio.",
+    description: "Diseñamos la página web de tu negocio en 5 días hábiles: rápida en celular, preparada para Google y con botón directo a WhatsApp. El código es tuyo al 100%.",
     icon: Layout,
+    intro: [
+      "Dinogrowth diseña páginas web para pequeñas y medianas empresas en Colombia. Tu sitio queda listo en 5 días hábiles, desde $600.000 COP, y el código y los accesos son tuyos al 100%.",
+      "Trabajamos de forma remota con negocios de Bogotá, Medellín, Cali, Barranquilla y cualquier ciudad del país. Usamos inteligencia artificial para avanzar más rápido en el diseño y los textos, y una persona revisa cada página antes de publicarla.",
+      "Cada sitio sale con lo básico bien hecho: carga rápida en celular, títulos y descripciones pensados para Google, botón de WhatsApp, formulario de contacto y medición de visitas con Google Analytics.",
+    ],
     problems: [
       {
-        title: "Baja conversión",
-        description: "Mucho tráfico pero nadie contacta. Tu sitio actual no guía al usuario a la acción."
+        title: "Tienes visitas, pero nadie escribe",
+        description: "La página no le dice al cliente qué hacer. No hay un botón claro de WhatsApp ni un precio de referencia, y la gente se va sin contactarte."
       },
       {
-        title: "Lentitud extrema",
-        description: "Si tu web tarda más de 3 segundos en cargar, estás perdiendo al 50% de tus clientes."
+        title: "Tu página tarda en abrir",
+        description: "Si tarda más de 3 segundos en el celular, mucha gente cierra antes de verla. Google también lo tiene en cuenta para decidir a quién muestra."
       },
       {
-        title: "Diseño genérico",
-        description: "Páginas que parecen plantillas baratas y no transmiten la confianza que tu marca merece."
+        title: "Se ve como una plantilla más",
+        description: "Un diseño genérico no transmite confianza. El cliente compara con tu competencia y elige al que se ve más serio."
       }
     ],
     solution: {
-      title: "La Metodología Dinogrowth",
-      description: "Fusionamos diseño psicológico con optimización técnica impulsada por IA.",
+      title: "Cómo trabajamos tu página",
+      description: "Briefing el lunes. Prototipo el miércoles. Sitio al aire el viernes.",
       points: [
-        "Copywriting persuasivo generado y refinado por IA.",
-        "Arquitectura de carga ultra-rápida (Edge Computing).",
-        "Diseño UX centrado en dispositivos móviles.",
-        "Integración nativa con WhatsApp y CRM."
+        "Textos claros que explican qué vendes, a quién y cuánto cuesta empezar.",
+        "Diseño pensado primero para el celular, que es donde te buscan tus clientes.",
+        "Botón de WhatsApp, formulario y medición de contactos desde el primer día.",
+        "Estructura lista para Google: títulos, descripciones, velocidad y mapa del sitio."
       ]
     },
     benefits: [
       {
-        title: "Autoridad Instantánea",
-        description: "Una imagen profesional que te posiciona como líder en tu sector.",
+        title: "Imagen profesional",
+        description: "Tu negocio se ve serio y confiable frente a quien te encuentra por primera vez.",
         icon: Target
       },
       {
-        title: "Velocidad de Carga",
-        description: "Optimización técnica superior para una experiencia de usuario fluida.",
+        title: "Carga rápida",
+        description: "Páginas livianas que abren rápido en los celulares de tus clientes.",
         icon: Zap
       },
       {
-        title: "Medición de Datos",
-        description: "Análisis preciso de qué hacen tus usuarios para mejorar constantemente.",
+        title: "Sabes qué funciona",
+        description: "Ves cuántas personas entran y cuántas te escriben, para mejorar con datos.",
         icon: BarChart3
       }
     ],
     process: [
       {
         step: "01",
-        title: "Diagnóstico de Marca",
-        description: "Analizamos tu nicho, competencia y objetivos comerciales."
+        title: "Briefing",
+        description: "Nos cuentas tu negocio, tus clientes y qué quieres que hagan al entrar."
       },
       {
         step: "02",
-        title: "Estrategia de Conversión",
-        description: "Diseñamos el flujo que seguirán tus clientes para comprar."
+        title: "Prototipo",
+        description: "Te mostramos la propuesta de diseño y textos para que la ajustes."
       },
       {
         step: "03",
-        title: "Desarrollo con IA",
-        description: "Construimos tu sitio en tiempo récord sin sacrificar calidad."
+        title: "Desarrollo",
+        description: "Construimos la página, la conectamos a WhatsApp y la preparamos para Google."
       },
       {
         step: "04",
-        title: "Lanzamiento y Optimización",
-        description: "Publicamos y monitoreamos resultados en tiempo real."
+        title: "Publicación",
+        description: "La publicamos en tu dominio y te entregamos todos los accesos."
       }
     ],
     faqs: [
       {
-        question: "¿Cuánto tiempo toma el desarrollo?",
-        answer: "Nuestro estándar para sitios corporativos de alto impacto es de 5 a 10 días hábiles."
+        question: "¿Cuánto cuesta una página web con Dinogrowth?",
+        answer: "Desde $600.000 COP, según el alcance. Antes de empezar te damos el precio cerrado, sin cobros sorpresa."
       },
       {
-        question: "¿El sitio será mío?",
-        answer: "Totalmente. Entregamos propiedad absoluta del código y accesos."
+        question: "¿Cuánto tiempo toma hacer mi página web?",
+        answer: "5 días hábiles desde que tenemos la información de tu negocio (textos básicos, logo y fotos, si las tienes)."
+      },
+      {
+        question: "¿La página web será mía?",
+        answer: "Sí. El código, el dominio y los accesos son tuyos al 100%. Si un día quieres cambiar de proveedor, te llevas todo."
+      },
+      {
+        question: "¿Necesito tener dominio y hosting?",
+        answer: "No es obligatorio tenerlos antes. Te ayudamos a escoger y configurar el dominio (.com o .com.co) y el lugar donde quedará publicada la página."
+      },
+      {
+        question: "¿Mi página va a aparecer en Google?",
+        answer: "Sale preparada para que Google la pueda leer y mostrar. Aparecer en los primeros resultados depende también de la competencia y del trabajo continuo de SEO, que es un servicio aparte."
+      },
+      {
+        question: "¿Trabajan con negocios fuera de Bogotá?",
+        answer: "Sí. Trabajamos de forma remota con negocios de cualquier ciudad de Colombia y de Latinoamérica. Todo se coordina por WhatsApp y videollamada."
       },
       {
         question: "¿Incluye mantenimiento?",
-        answer: "Ofrecemos planes de Webmaster Proactivo, pero el sitio es autogestionable."
+        answer: "Puedes administrar la página tú mismo. Si prefieres que nosotros nos encarguemos de cambios, copias de seguridad y actualizaciones, tenemos el servicio de webmaster."
       }
+    ],
+    relatedSlugs: [
+      "cuanto-cuesta-pagina-web-colombia-2026",
+      "cuanto-tarda-hacerse-pagina-web-profesional",
+      "que-debe-tener-la-pagina-de-inicio-de-un-negocio",
+      "pagina-web-con-visitas-pero-sin-clientes",
+      "dominio-com-o-com-co-cual-elegir",
+      "diseno-web-con-ia-que-hace-la-ia-y-que-hace-una-persona",
     ]
   },
   "software-a-la-medida": {
     slug: "software-a-la-medida",
-    title: "Software a la Medida",
-    subtitle: "Automatización inteligente para escalar tu operación sin límites.",
-    description: "Desarrollamos ecosistemas digitales robustos que eliminan cuellos de botella y transforman procesos manuales en flujos de trabajo eficientes y rentables.",
+    title: "Software a la medida",
+    h1: "Software a la medida en Colombia para automatizar tu negocio",
+    subtitle: "Sistemas hechos para tu forma de trabajar: menos Excel, menos tareas repetidas y la información de tu negocio en un solo lugar.",
+    description: "Creamos software a la medida para pymes en Colombia: sistemas internos, automatizaciones e integraciones con inteligencia artificial. El código es tuyo al 100%.",
     icon: Code2,
+    intro: [
+      "Software a la medida es un programa hecho para los procesos de tu empresa, en lugar de adaptar tu empresa a un programa genérico. En Dinogrowth lo construimos para pymes de Colombia y el código queda 100% a tu nombre.",
+      "Lo usamos para cosas concretas: reemplazar hojas de Excel que se vuelven inmanejables, conectar herramientas que no se hablan entre sí (facturación, inventario, WhatsApp, CRM) y automatizar tareas repetidas con inteligencia artificial.",
+      "Empezamos por el proceso que más tiempo te quita, lo resolvemos primero y lo ponemos a funcionar. Después crecemos el sistema por partes, según lo que tu equipo realmente usa.",
+    ],
     problems: [
       {
-        title: "Procesos manuales lentos",
-        description: "Depender de hojas de cálculo y procesos humanos limita tu crecimiento y aumenta drásticamente el margen de error."
+        title: "Todo vive en hojas de Excel",
+        description: "Archivos que se duplican, versiones distintas y errores al copiar datos a mano. Cuanto más vendes, más se complica."
       },
       {
-        title: "Sistemas desconectados",
-        description: "Herramientas que no se comunican entre sí, duplicando el trabajo y fragmentando la información vital de tu empresa."
+        title: "Herramientas que no se conectan",
+        description: "Facturas en un lado, inventario en otro y pedidos por WhatsApp. Tu equipo pasa horas pasando información de un sistema a otro."
       },
       {
-        title: "Falta de escalabilidad",
-        description: "Tu infraestructura actual no soporta el aumento de demanda, convirtiéndose en el freno principal de tu expansión."
+        title: "Pagas suscripciones que no se ajustan",
+        description: "Usas una parte pequeña de un software caro y aun así te faltan funciones que tu negocio necesita."
       }
     ],
     solution: {
-      title: "Ingeniería Potenciada por IA",
-      description: "No solo escribimos código; diseñamos la columna vertebral tecnológica que tu empresa necesita para dominar su industria.",
+      title: "Qué construimos",
+      description: "Resolvemos primero el proceso que más tiempo te quita y crecemos desde ahí.",
       points: [
-        "Arquitecturas micro-modulares preparadas para el crecimiento infinito.",
-        "Automatización de procesos mediante agentes de IA personalizados.",
-        "Integración total de APIs y ecosistemas de terceros.",
-        "Seguridad de nivel bancario con encriptación de datos de extremo a extremo."
+        "Sistemas internos: inventario, pedidos, reservas, cotizaciones o seguimiento de clientes.",
+        "Automatizaciones con inteligencia artificial para tareas repetidas (responder, clasificar, resumir).",
+        "Conexión con lo que ya usas: facturación electrónica, pasarelas de pago, WhatsApp y hojas de cálculo.",
+        "Tableros con los números de tu negocio actualizados, sin armar reportes a mano."
       ]
     },
     benefits: [
       {
-        title: "Eficiencia Operativa",
-        description: "Reduce costos eliminando tareas repetitivas y optimizando el tiempo de tu equipo.",
+        title: "Menos trabajo manual",
+        description: "Tu equipo deja de copiar y pegar datos y se dedica a atender clientes.",
         icon: Zap
       },
       {
-        title: "Decisiones con Datos",
-        description: "Tableros de control en tiempo real para una visión clara y estratégica de tu negocio.",
+        title: "Decisiones con datos",
+        description: "Ves ventas, pedidos e inventario al día en un solo lugar.",
         icon: BarChart3
       },
       {
-        title: "Seguridad y Control",
-        description: "Protección proactiva de tu activo más valioso: la información de tu empresa.",
+        title: "Tu información, bajo control",
+        description: "El sistema y los datos son tuyos; no dependes de una suscripción ajena.",
         icon: Lock
       }
     ],
     process: [
       {
         step: "01",
-        title: "Consultoría Técnica",
-        description: "Levantamiento profundo de requerimientos y lógica de negocio específica."
+        title: "Entender el proceso",
+        description: "Vemos cómo trabaja hoy tu equipo y dónde se pierde más tiempo."
       },
       {
         step: "02",
-        title: "Diseño de Arquitectura",
-        description: "Planificación de la infraestructura cloud y flujo de datos optimizado."
+        title: "Plan y alcance",
+        description: "Definimos la primera versión: qué hace, qué no hace y cuánto cuesta."
       },
       {
         step: "03",
-        title: "Desarrollo Iterativo",
-        description: "Sprints ágiles con entregas funcionales constantes para feedback temprano."
+        title: "Entregas por partes",
+        description: "Construimos en ciclos cortos y lo pruebas con tu equipo desde temprano."
       },
       {
         step: "04",
-        title: "Despliegue y Evolución",
-        description: "Implementación en la nube y optimización continua basada en el uso real."
+        title: "Puesta en marcha",
+        description: "Lo publicamos, capacitamos a tu equipo y ajustamos según el uso real."
       }
     ],
     faqs: [
       {
+        question: "¿Qué es software a la medida?",
+        answer: "Es un programa diseñado para los procesos específicos de tu empresa. A diferencia de un software de suscripción, hace exactamente lo que necesitas y el código es tuyo."
+      },
+      {
+        question: "¿Cuánto cuesta un software a la medida en Colombia?",
+        answer: "Depende de cuántas pantallas, usuarios e integraciones necesite. Te damos un precio cerrado después de entender el proceso; en el blog tenemos una guía con rangos de referencia del mercado."
+      },
+      {
         question: "¿El software será propiedad de mi empresa?",
-        answer: "Sí, el código fuente y la propiedad intelectual te pertenecen al 100% tras la entrega."
+        answer: "Sí. El código fuente y la propiedad intelectual son de tu empresa al 100% después de la entrega."
       },
       {
-        question: "¿Se puede integrar con lo que ya uso?",
-        answer: "Absolutamente. Nos especializamos en crear puentes entre tecnologías existentes y soluciones modernas."
+        question: "¿Se puede conectar con lo que ya uso?",
+        answer: "Sí, siempre que la herramienta permita conexión (API o exportación de datos). Es común integrarlo con facturación electrónica, pasarelas de pago, WhatsApp y Google Sheets."
       },
       {
-        question: "¿Cómo aseguran la escalabilidad?",
-        answer: "Utilizamos arquitecturas cloud-native que permiten aumentar recursos automáticamente según la demanda."
+        question: "¿Cuándo conviene software a la medida y cuándo uno de suscripción?",
+        answer: "Si un software del mercado cubre lo que necesitas a buen precio, úsalo. Conviene a la medida cuando tu proceso es particular, pagas varias suscripciones que no se conectan o el costo mensual crece con cada usuario."
+      },
+      {
+        question: "¿Cómo usan la inteligencia artificial?",
+        answer: "Para tareas concretas dentro del sistema: responder preguntas frecuentes, clasificar solicitudes, leer documentos o resumir información. Siempre con una persona revisando lo importante."
       }
+    ],
+    relatedSlugs: [
+      "software-a-la-medida-colombia-cuanto-cuesta",
+      "software-a-la-medida-vs-software-de-suscripcion",
+      "digitalizar-procesos-de-tu-negocio-paso-a-paso",
+      "tareas-de-tu-negocio-que-puedes-automatizar-con-ia",
+      "chatbot-ia-whatsapp-para-negocios",
+      "como-explicar-tu-proyecto-de-software-a-un-desarrollador",
     ]
   },
   "ecommerce": {
     slug: "ecommerce",
-    title: "E-commerce Escalable",
-    subtitle: "Transforma tu catálogo en una máquina de ventas automatizada.",
-    description: "Diseñamos ecosistemas de comercio electrónico de alto rendimiento que eliminan la fricción de compra y proyectan tu marca a nivel nacional con integraciones robustas.",
+    title: "Tiendas online",
+    h1: "Tienda online en Colombia: vende con PSE, Nequi y tarjeta",
+    subtitle: "Tu propia tienda virtual con catálogo, carrito y pagos colombianos. Sin pagarle comisión por venta a una plataforma.",
+    description: "Creamos tu tienda online con catálogo, carrito y pagos locales (PSE, Nequi, tarjetas) a través de Wompi, Bold, PayU o Mercado Pago. La tienda y el código son tuyos al 100%.",
     icon: ShoppingCart,
+    intro: [
+      "Dinogrowth crea tiendas online para negocios en Colombia: catálogo de productos, carrito de compras y pagos con PSE, Nequi y tarjeta a través de pasarelas locales como Wompi, Bold, PayU o Mercado Pago.",
+      "Es una tienda propia: no le pagas a una plataforma una comisión por cada venta ni una mensualidad en dólares. Solo pagas la comisión de la pasarela de pagos que elijas y el hosting. El código es tuyo al 100%.",
+      "Funciona junto con tu WhatsApp e Instagram: puedes compartir el link de cada producto, cobrar con link de pago y recibir los pedidos ordenados en un solo lugar.",
+    ],
     problems: [
       {
-        title: "Abandono masivo de carritos",
-        description: "Procesos de pago complejos y lentos que hacen que tus clientes se arrepientan en el último segundo."
+        title: "Vendes por chat y todo es manual",
+        description: "Respondes precios uno por uno, confirmas pagos por foto y anotas pedidos en una libreta. Así no puedes atender más clientes."
       },
       {
-        title: "Logística desincronizada",
-        description: "Vender productos sin stock o tener una gestión de envíos manual que consume todo tu tiempo y genera errores."
+        title: "La gente deja el carrito",
+        description: "Pagos difíciles, costos de envío que aparecen al final o una tienda lenta hacen que el cliente se arrepienta antes de pagar."
       },
       {
-        title: "Experiencia móvil deficiente",
-        description: "El 80% de las compras en Colombia son por celular; si tu tienda no vuela en móvil, no existe."
+        title: "Comisiones que se comen tu margen",
+        description: "Algunas plataformas cobran mensualidad en dólares y, con pasarelas externas, un porcentaje adicional por cada venta."
       }
     ],
     solution: {
-      title: "Infraestructura de Venta Sin Fricciones",
-      description: "Creamos tiendas online que no solo exhiben productos, sino que cierran ventas mediante psicología de consumo e IA.",
+      title: "Qué incluye tu tienda",
+      description: "Lo necesario para vender en Colombia desde el primer día.",
       points: [
-        "Integración nativa con pasarelas locales: Wompi, Bold, Mercado Pago y PSE.",
-        "Sincronización automatizada de inventarios y sistemas de envíos (Envia, Coordinadora).",
-        "Arquitectura Headless para una velocidad de carga instantánea.",
-        "Motores de recomendación impulsados por IA para aumentar el ticket promedio."
+        "Pagos con PSE, Nequi y tarjetas a través de Wompi, Bold, PayU o Mercado Pago.",
+        "Catálogo fácil de actualizar, con fotos, precios, tallas o variantes.",
+        "Costos de envío claros desde el carrito y opción de integrar transportadoras nacionales.",
+        "Links por producto para compartir en WhatsApp e Instagram."
       ]
     },
     benefits: [
       {
-        title: "Aumento en Conversión",
-        description: "Optimización del funnel de ventas para convertir más visitantes en compradores reales.",
+        title: "Vendes a cualquier hora",
+        description: "El cliente compra y paga sin esperar a que le respondas el chat.",
         icon: Target
       },
       {
-        title: "Automatización Total",
-        description: "Desde el pago hasta la generación de la guía de envío, todo fluye sin intervención manual.",
+        title: "Menos trabajo manual",
+        description: "Los pedidos y pagos llegan ordenados, sin revisar comprobantes por foto.",
         icon: Zap
       },
       {
-        title: "Escalabilidad Nacional",
-        description: "Infraestructura preparada para soportar picos de tráfico como Black Friday o días sin IVA.",
+        title: "Lista para temporadas altas",
+        description: "Preparada para picos como Black Friday, Navidad o los días sin IVA.",
         icon: BarChart3
       }
     ],
     process: [
       {
         step: "01",
-        title: "Estrategia de Catálogo",
-        description: "Analizamos tu mix de productos y definimos la jerarquía de navegación óptima."
+        title: "Catálogo",
+        description: "Organizamos tus productos, categorías, precios y variantes."
       },
       {
         step: "02",
-        title: "Configuración de Ecosistema",
-        description: "Configuración de pagos, impuestos, zonas de envío y reglas de negocio."
+        title: "Pagos y envíos",
+        description: "Conectamos la pasarela de pagos y definimos las zonas y costos de envío."
       },
       {
         step: "03",
-        title: "Desarrollo de Experiencia",
-        description: "Diseño UI/UX enfocado en la facilidad de compra y confianza del usuario."
+        title: "Diseño de la tienda",
+        description: "Construimos una tienda rápida en celular y fácil de comprar."
       },
       {
         step: "04",
-        title: "QA y Lanzamiento",
-        description: "Pruebas rigurosas de estrés y pasarelas antes de salir al mercado nacional."
+        title: "Pruebas y lanzamiento",
+        description: "Hacemos compras de prueba reales antes de abrir la tienda al público."
       }
     ],
     faqs: [
       {
+        question: "¿Cuánto cuesta una tienda online en Colombia con Dinogrowth?",
+        answer: "Desde $600.000 COP, según el número de productos y funciones. Te damos un precio cerrado antes de empezar."
+      },
+      {
         question: "¿Con qué pasarelas de pago trabajan?",
-        answer: "Integramos las principales de Colombia: Wompi, Bold, PayU, Mercado Pago y sistemas de recaudo por PSE."
+        answer: "Con las principales de Colombia: Wompi, Bold, PayU y Mercado Pago. Con ellas recibes pagos por PSE, Nequi y tarjetas débito y crédito."
+      },
+      {
+        question: "¿Qué significa una tienda online sin comisiones?",
+        answer: "Que no le pagas a una plataforma un porcentaje por cada venta ni una mensualidad por usar su sistema. La pasarela de pagos sí cobra su comisión por transacción; esa la paga cualquier tienda."
       },
       {
         question: "¿Cómo se manejan los envíos?",
-        answer: "Podemos integrar sistemas automáticos que calculan el costo de envío en tiempo real y generan guías con transportadoras nacionales."
+        answer: "Puedes cobrar tarifas fijas por ciudad o integrar transportadoras nacionales que calculan el costo y generan la guía."
       },
       {
-        question: "¿Puedo vender por Instagram y WhatsApp?",
-        answer: "Sí, la tienda se convierte en tu centro de operaciones, permitiendo links de pago y catálogo sincronizado con Meta."
+        question: "¿Puedo seguir vendiendo por WhatsApp e Instagram?",
+        answer: "Sí. La tienda se vuelve tu catálogo central: compartes el link de cada producto en el chat o en tus historias y el cliente paga ahí mismo."
+      },
+      {
+        question: "¿Es mejor Shopify o una tienda propia?",
+        answer: "Shopify sirve para arrancar rápido, pero cobra mensualidad en dólares y una comisión extra si usas una pasarela externa. Una tienda propia tiene un costo inicial y luego no paga comisión a la plataforma. En el blog tenemos la comparación completa."
+      },
+      {
+        question: "¿Necesito facturación electrónica para vender en línea?",
+        answer: "Si estás obligado a facturar ante la DIAN, también debes hacerlo por las ventas en línea. La tienda se puede conectar con tu proveedor de facturación electrónica."
       }
+    ],
+    relatedSlugs: [
+      "como-crear-una-tienda-online-en-colombia",
+      "pasarelas-de-pago-en-colombia-comparadas",
+      "tienda-online-sin-comisiones-que-significa",
+      "shopify-vs-tienda-propia-colombia",
+      "envios-para-tiendas-online-en-colombia",
+      "vender-por-whatsapp-con-catalogo-y-link-de-pago",
     ]
   },
   "mvp": {
     slug: "mvp",
     title: "Desarrollo de MVP",
-    subtitle: "Valida tu idea de negocio en tiempo récord con tecnología IA.",
-    description: "Convertimos conceptos complejos en productos funcionales y escalables. Lanza tu startup al mercado en semanas, no en meses, reduciendo el riesgo y maximizando el aprendizaje.",
+    h1: "Desarrollo de MVP en Colombia: tu idea funcionando en 15 a 30 días",
+    subtitle: "Construimos la primera versión de tu app o plataforma para que la prueben clientes reales antes de invertir de más.",
+    description: "Desarrollamos el MVP de tu idea en 15 a 30 días: solo las funciones necesarias para validar con usuarios reales, sobre una base que puede crecer. El código es tuyo al 100%.",
     icon: Rocket,
+    intro: [
+      "Un MVP (producto mínimo viable) es la primera versión de tu app o plataforma con lo justo para que clientes reales la usen y te digan si vale la pena seguir invirtiendo.",
+      "En Dinogrowth desarrollamos MVPs para emprendedores y empresas en Colombia. Según la complejidad, tienes una versión funcionando en 15 a 30 días, y el código es tuyo al 100%.",
+      "Te ayudamos a decidir qué entra en la primera versión y qué puede esperar. Así gastas menos, lanzas antes y aprendes de usuarios reales en lugar de suponer.",
+    ],
     problems: [
       {
-        title: "Análisis por parálisis",
-        description: "Meses planeando sin lanzar nada, permitiendo que la competencia se adelante o que la idea pierda relevancia."
+        title: "Meses planeando sin lanzar",
+        description: "La idea se queda en presentaciones y documentos mientras otros salen al mercado primero."
       },
       {
-        title: "Costos de desarrollo excesivos",
-        description: "Invertir presupuestos gigantes en funciones que el mercado aún no ha validado si realmente necesita."
+        title: "Presupuesto en funciones que nadie usa",
+        description: "Construir todo de una vez es caro y muchas funciones resultan innecesarias cuando llegan los usuarios."
       },
       {
-        title: "Tecnología obsoleta",
-        description: "Construir sobre bases débiles que obligan a rehacer todo el proyecto cuando la base de usuarios crece."
+        title: "Una base que no aguanta crecer",
+        description: "Algunos prototipos rápidos hay que rehacerlos completos cuando llegan más usuarios."
       }
     ],
     solution: {
-      title: "Desarrollo Lean Potenciado por IA",
-      description: "Utilizamos un enfoque de ingeniería ágil que prioriza las funciones core que generan valor inmediato.",
+      title: "Cómo construimos tu MVP",
+      description: "Primero lo que genera valor para el usuario; lo demás, cuando los datos lo justifiquen.",
       points: [
-        "Prototipado ultra-rápido para validación de flujo de usuario.",
-        "Arquitectura escalable desde el día 1 (lista para recibir inversión).",
-        "Stack moderno (Next.js, Supabase, Vercel) para despliegue global.",
-        "Integración de modelos de IA para automatizar el valor central de tu producto."
+        "Definición de la función principal y de lo que queda para después.",
+        "Prototipo navegable para validar el flujo antes de programar.",
+        "Tecnología moderna (Next.js, Supabase, Vercel) que permite crecer sin rehacer todo.",
+        "Medición de uso desde el lanzamiento para decidir el siguiente paso con datos."
       ]
     },
     benefits: [
       {
-        title: "Time-to-Market Reducido",
-        description: "Lanzamiento en tiempo récord para capturar feedback real de usuarios lo antes posible.",
+        title: "Lanzas en semanas",
+        description: "Una versión funcional en 15 a 30 días para empezar a aprender de usuarios reales.",
         icon: Zap
       },
       {
-        title: "Optimización de Capital",
-        description: "Inversión inteligente enfocada solo en lo que realmente importa para validar tu modelo.",
+        title: "Inviertes lo necesario",
+        description: "Pagas por las funciones que validan tu idea, no por una lista de deseos.",
         icon: BarChart3
       },
       {
-        title: "Base Tecnológica Sólida",
-        description: "Software de alta calidad que evoluciona junto con tu modelo de negocio.",
+        title: "Base que puede crecer",
+        description: "El MVP se amplía por partes; no hay que empezar de cero si funciona.",
         icon: Code2
       }
     ],
     process: [
       {
         step: "01",
-        title: "Sprint de Definición",
-        description: "Identificamos el 'Core Value' y eliminamos funciones innecesarias para el lanzamiento."
+        title: "Definición",
+        description: "Identificamos el problema, el usuario y la función principal."
       },
       {
         step: "02",
-        title: "Diseño de UX/UI Ágil",
-        description: "Creación de la interfaz enfocada en la usabilidad y la conversión temprana."
+        title: "Prototipo",
+        description: "Diseñamos las pantallas y validamos el flujo contigo."
       },
       {
         step: "03",
-        title: "Desarrollo con IA",
-        description: "Construcción paralela de módulos usando herramientas de IA para acelerar el código."
+        title: "Desarrollo",
+        description: "Programamos la primera versión con entregas que puedes probar."
       },
       {
         step: "04",
-        title: "Lanzamiento y Feedback",
-        description: "Despliegue en producción y configuración de herramientas de análisis de usuario."
+        title: "Lanzamiento",
+        description: "La publicamos, medimos el uso y definimos la siguiente etapa."
       }
     ],
     faqs: [
       {
+        question: "¿Qué es un MVP?",
+        answer: "Es la versión más simple de tu producto que ya resuelve el problema principal de tus usuarios. Sirve para validar la idea con clientes reales antes de invertir en todo."
+      },
+      {
         question: "¿Qué tan rápido pueden lanzar un MVP?",
-        answer: "Dependiendo de la complejidad, podemos tener una versión funcional lista para usuarios en un periodo de 15 a 30 días."
+        answer: "Según la complejidad, entre 15 y 30 días para tener una versión funcional lista para usuarios."
       },
       {
-        question: "¿El MVP servirá para el futuro?",
-        answer: "Sí, construimos con tecnologías de clase mundial que permiten escalar de 1 a 100,000 usuarios sin necesidad de reescribir el código."
+        question: "¿Cuánto cuesta desarrollar un MVP o una app en Colombia?",
+        answer: "Depende de las funciones, los tipos de usuario y las integraciones. Te damos un precio cerrado después de definir el alcance; en el blog tenemos una guía con rangos de referencia."
       },
       {
-        question: "¿Ayudan con el diseño de la idea?",
-        answer: "Absolutamente. Actuamos como consultores tecnológicos para pulir la lógica de negocio y hacerla técnicamente viable."
+        question: "¿El MVP servirá cuando el negocio crezca?",
+        answer: "Sí. Lo construimos con tecnología que permite agregar funciones y usuarios por etapas, sin rehacer el producto desde cero."
+      },
+      {
+        question: "¿El código es mío?",
+        answer: "Sí, el código y los accesos son tuyos al 100%."
+      },
+      {
+        question: "¿Me ayudan a definir la idea?",
+        answer: "Sí. Te ayudamos a decidir qué entra en la primera versión y a explicar tu proyecto en términos que se puedan construir."
       }
+    ],
+    relatedSlugs: [
+      "que-es-un-mvp-como-validar-tu-idea",
+      "cuanto-cuesta-desarrollar-una-app-en-colombia",
+      "como-explicar-tu-proyecto-de-software-a-un-desarrollador",
+      "software-a-la-medida-vs-software-de-suscripcion",
+      "sistema-de-reservas-en-linea-para-tu-negocio",
+      "digitalizar-procesos-de-tu-negocio-paso-a-paso",
     ]
   },
   "webmaster": {
     slug: "webmaster",
-    title: "Webmaster Proactivo",
-    subtitle: "Tu departamento de tecnología dedicado para una web siempre impecable.",
-    description: "Nos encargamos de la salud técnica, seguridad y rendimiento de tu activo digital más valioso. Tú te enfocas en tu negocio, nosotros en que tu tecnología nunca falle.",
+    title: "Servicio de webmaster",
+    h1: "Servicio de webmaster en Colombia: mantenimiento web mensual",
+    subtitle: "Tú te enfocas en tu negocio, nosotros en que tu tecnología nunca falle.",
+    description: "Servicio de webmaster para pymes en Colombia: copias de seguridad, actualizaciones, seguridad, velocidad y cambios en tu página web cada mes, con reporte de lo que se hizo.",
     icon: ShieldCheck,
+    intro: [
+      "Un webmaster es la persona que mantiene tu página web funcionando: la actualiza, la protege, hace copias de seguridad y aplica los cambios que necesitas. Con Dinogrowth tienes ese servicio cada mes, sin contratar a alguien de planta.",
+      "Trabajamos de forma remota con negocios de toda Colombia. Revisamos que tu sitio esté en línea, rápido y seguro, y te enviamos un reporte con lo que hicimos.",
+      "Sirve para páginas que hicimos nosotros y también para sitios existentes, por ejemplo en WordPress. Antes de empezar revisamos el estado de tu página y te decimos qué hay que corregir.",
+    ],
     problems: [
       {
-        title: "Vulnerabilidades y Hackeos",
-        description: "Sitios desprotegidos que son blanco fácil para malware, poniendo en riesgo los datos de tus clientes y tu reputación."
+        title: "Tu página se cae y no te enteras",
+        description: "Te das cuenta cuando un cliente te avisa. Mientras tanto, pierdes contactos y ventas."
       },
       {
-        title: "Errores y Plugins Rotos",
-        description: "Actualizaciones mal hechas que 'rompen' el diseño o las funciones de tu página, dejando a tus clientes sin poder contactarte."
+        title: "Actualizaciones que dañan todo",
+        description: "Un plugin o tema actualizado sin cuidado rompe el diseño o el formulario de contacto."
       },
       {
-        title: "Degradación de Velocidad",
-        description: "Con el tiempo, los sitios se vuelven lentos por falta de mantenimiento, afectando tu SEO y la experiencia del usuario."
+        title: "Cambios que nadie hace",
+        description: "Precios, fotos o textos desactualizados porque no tienes tiempo ni a quién pedírselo."
       }
     ],
     solution: {
-      title: "Mantenimiento 360° con IA",
-      description: "Implementamos sistemas de monitoreo inteligente que detectan y corrigen problemas antes de que afecten a tus usuarios.",
+      title: "Qué incluye el servicio de webmaster",
+      description: "Revisamos y cuidamos tu página cada mes para que no tengas que pensar en ella.",
       points: [
-        "Monitoreo de disponibilidad 24/7 con alertas instantáneas.",
-        "Backups automáticos diarios en servidores externos seguros.",
-        "Actualizaciones controladas de core, plugins y temas con pruebas de regresión.",
-        "Optimización mensual de base de datos y archivos para máxima velocidad."
+        "Monitoreo de disponibilidad con alertas si tu página deja de responder.",
+        "Copias de seguridad periódicas guardadas fuera de tu servidor.",
+        "Actualizaciones controladas de plugins, temas y dependencias.",
+        "Cambios de textos, fotos y precios incluidos en tu plan, más un reporte mensual."
       ]
     },
     benefits: [
       {
-        title: "Tranquilidad Total",
-        description: "Duerme tranquilo sabiendo que expertos vigilan y protegen tu sitio cada minuto.",
+        title: "Tranquilidad",
+        description: "Alguien vigila tu página y actúa si algo falla.",
         icon: Lock
       },
       {
-        title: "Performance Constante",
-        description: "Tu web siempre rápida y funcional, tal como el día del lanzamiento.",
+        title: "Página rápida siempre",
+        description: "Tu sitio se mantiene liviano y rápido, como el día que se publicó.",
         icon: Zap
       },
       {
-        title: "Soporte Prioritario",
-        description: "Línea directa con técnicos que conocen tu proyecto y resuelven tus dudas rápido.",
+        title: "Cambios sin enredos",
+        description: "Pides el cambio por WhatsApp y nosotros lo hacemos.",
         icon: Target
       }
     ],
     process: [
       {
         step: "01",
-        title: "Auditoría de Salud",
-        description: "Evaluamos el estado actual de seguridad y rendimiento de tu sitio."
+        title: "Revisión inicial",
+        description: "Evaluamos seguridad, velocidad y estado técnico de tu página."
       },
       {
         step: "02",
-        title: "Blindaje Inicial",
-        description: "Implementación de firewalls, limpieza de archivos y configuración de backups."
+        title: "Puesta a punto",
+        description: "Corregimos lo urgente y configuramos copias de seguridad y monitoreo."
       },
       {
         step: "03",
-        title: "Gestión Activa",
-        description: "Mantenimiento recurrente y aplicación de mejoras técnicas constantes."
+        title: "Mantenimiento mensual",
+        description: "Actualizaciones, revisiones y los cambios que nos pidas."
       },
       {
         step: "04",
-        title: "Reporte de Valor",
-        description: "Entrega mensual de informes de rendimiento, seguridad y acciones realizadas."
+        title: "Reporte",
+        description: "Cada mes te contamos qué hicimos y cómo está tu página."
       }
     ],
     faqs: [
       {
-        question: "¿Qué incluye el servicio de Webmaster?",
-        answer: "Seguridad, backups, actualizaciones, optimización de velocidad y un paquete de horas para cambios menores en contenido."
+        question: "¿Qué hace un webmaster?",
+        answer: "Mantiene tu página web funcionando y al día: seguridad, copias de seguridad, actualizaciones, velocidad y cambios de contenido."
       },
       {
-        question: "¿Qué pasa si mi web se cae?",
-        answer: "Nuestro sistema de monitoreo nos avisa al instante y nuestro equipo interviene de inmediato para restaurar el servicio."
+        question: "¿Qué incluye el servicio de webmaster de Dinogrowth?",
+        answer: "Monitoreo, copias de seguridad, actualizaciones, revisión de velocidad, un tiempo mensual para cambios de contenido y un reporte de lo que se hizo."
       },
       {
-        question: "¿Puedo pedir cambios en los textos o fotos?",
-        answer: "Sí, todos nuestros planes incluyen un tiempo dedicado para que nos pidas ajustes y nosotros los hagamos por ti."
+        question: "¿Cuánto cuesta el mantenimiento de una página web?",
+        answer: "Depende del tamaño del sitio y de cuántos cambios necesitas al mes. Te damos un plan con precio fijo mensual; en el blog tenemos una guía con lo que suele incluir y costar en Colombia."
+      },
+      {
+        question: "¿Qué pasa si mi página se cae?",
+        answer: "El monitoreo nos avisa y revisamos la causa para restaurarla. Si hace falta, recuperamos la última copia de seguridad."
+      },
+      {
+        question: "¿Pueden mantener una página que no hicieron ustedes?",
+        answer: "Sí, incluidas páginas en WordPress. Primero hacemos una revisión para saber en qué estado está y qué hay que corregir."
+      },
+      {
+        question: "¿Puedo pedir cambios de textos o fotos?",
+        answer: "Sí. Los planes incluyen un tiempo mensual para que nos pidas ajustes por WhatsApp y nosotros los hagamos."
       }
+    ],
+    relatedSlugs: [
+      "que-es-un-webmaster-y-cuando-lo-necesita-tu-negocio",
+      "mantenimiento-de-pagina-web-que-incluye-y-cuanto-cuesta",
+      "pagina-web-lenta-como-medir-y-mejorar-la-velocidad",
+      "hosting-que-es-y-cual-necesita-tu-negocio",
+      "correo-corporativo-con-tu-dominio",
+      "redisenar-tu-web-sin-perder-posiciones-en-google",
     ]
   },
   "seo": {
     slug: "seo",
-    title: "Posicionamiento SEO",
-    subtitle: "Domina los resultados de búsqueda y atrae clientes calificados 24/7.",
-    description: "Implementamos estrategias de SEO técnico y de contenido de última generación para que tu negocio aparezca frente a quienes ya están buscando lo que ofreces.",
+    title: "Posicionamiento web (SEO)",
+    h1: "Posicionamiento web en Colombia: aparece en Google cuando te buscan",
+    subtitle: "Consultoría y trabajo SEO para que tu negocio aparezca en Google, Google Maps y en las respuestas de herramientas de IA como ChatGPT.",
+    description: "Posicionamiento web (SEO) para pymes en Colombia: revisión técnica, contenido, SEO local en Google Maps y reportes mensuales con datos de Search Console. Sin promesas falsas de primer lugar.",
     icon: Search,
+    intro: [
+      "El posicionamiento web (SEO) es el trabajo para que tu negocio aparezca en Google cuando alguien busca lo que vendes, sin pagar por cada clic. En Dinogrowth lo hacemos para pymes en Colombia, con negocios en Bogotá, Medellín, Cali y otras ciudades.",
+      "Trabajamos tres frentes: la parte técnica de tu página (velocidad, estructura, indexación), el contenido que responde lo que tus clientes buscan y el SEO local para aparecer en Google Maps en tu ciudad. También puede cubrir la visibilidad en herramientas de IA como ChatGPT, Gemini o Perplexity.",
+      "El SEO es de mediano plazo: los primeros cambios suelen notarse alrededor del tercer mes y los resultados sólidos a partir del sexto. Nadie puede garantizar el primer lugar en Google; lo que sí te mostramos cada mes son datos reales de Search Console y Google Analytics.",
+    ],
     problems: [
       {
-        title: "Invisibilidad en Google",
-        description: "Tu negocio no aparece en la primera página, lo que significa que le estás regalando todos tus clientes potenciales a la competencia."
+        title: "No apareces cuando te buscan",
+        description: "Tus clientes buscan tu servicio en Google y encuentran a tu competencia. Tu página no aparece en la primera página o ni siquiera está indexada."
       },
       {
-        title: "Dependencia de la Pauta",
-        description: "En cuanto dejas de pagar anuncios en Facebook o Google, tus ventas desaparecen. No tienes un canal de adquisición propio."
+        title: "Dependes de la pauta",
+        description: "Cuando dejas de pagar anuncios en Google o Meta, los contactos se detienen. No tienes un canal propio que siga trabajando."
       },
       {
-        title: "Contenido que no Rankea",
-        description: "Tienes un blog o textos que nadie lee porque no están optimizados para los algoritmos modernos de búsqueda e IA."
+        title: "Tienes contenido que nadie encuentra",
+        description: "Escribiste un blog o textos en tu página, pero no responden lo que la gente busca y Google no los muestra."
       }
     ],
     solution: {
-      title: "SEO Semántico e Inteligencia de Datos",
-      description: "Superamos el SEO tradicional de palabras clave. Construimos autoridad temática basada en la intención de búsqueda del usuario.",
+      title: "Qué incluye el posicionamiento SEO",
+      description: "Trabajo mensual medido con datos de Google, no con promesas.",
       points: [
-        "Auditoría técnica profunda y optimización de Core Web Vitals.",
-        "Estrategia de contenidos optimizada con IA para dominar nichos específicos.",
-        "Link building ético y construcción de autoridad de dominio.",
-        "SEO Local para dominar las búsquedas en ciudades específicas de Colombia."
+        "Revisión técnica: indexación, velocidad, estructura y errores en Google Search Console.",
+        "Investigación de palabras clave: qué buscan tus clientes en Colombia y con qué intención.",
+        "Contenido y optimización de páginas para responder esas búsquedas, también en herramientas de IA.",
+        "SEO local: perfil de empresa en Google Maps, reseñas y presencia en tu ciudad."
       ]
     },
     benefits: [
       {
-        title: "Tráfico Orgánico Gratuito",
-        description: "Genera un flujo constante de visitantes sin pagar por cada clic de forma indefinida.",
+        title: "Clientes que ya te están buscando",
+        description: "Llegan personas que buscan lo que vendes, sin pagar por cada clic.",
         icon: Zap
       },
       {
-        title: "Autoridad de Marca",
-        description: "Aparecer en los primeros lugares genera una confianza instantánea que ninguna publicidad puede comprar.",
+        title: "Más confianza",
+        description: "Aparecer en Google y en Maps con buenas reseñas hace que te elijan antes.",
         icon: Target
       },
       {
-        title: "Retorno de Inversión (ROI)",
-        description: "El SEO es la estrategia de marketing digital con el costo de adquisición de cliente más bajo a largo plazo.",
+        title: "Resultados medibles",
+        description: "Cada mes ves impresiones, clics y contactos que llegan desde Google.",
         icon: BarChart3
       }
     ],
     process: [
       {
         step: "01",
-        title: "Keyword & Market Research",
-        description: "Identificamos qué buscan tus clientes y qué está haciendo tu competencia para superarlos."
+        title: "Diagnóstico",
+        description: "Revisamos tu página, tu competencia y lo que buscan tus clientes."
       },
       {
         step: "02",
-        title: "Optimización On-Page",
-        description: "Ajustamos la estructura, etiquetas y contenido de tu sitio para que sea amado por Google."
+        title: "Correcciones técnicas",
+        description: "Arreglamos lo que impide que Google lea y muestre tu página."
       },
       {
         step: "03",
-        title: "Autoridad Off-Page",
-        description: "Mejoramos la relevancia de tu sitio en internet mediante estrategias de relaciones públicas digitales."
+        title: "Contenido y SEO local",
+        description: "Mejoramos tus páginas, publicamos contenido útil y trabajamos Google Maps."
       },
       {
         step: "04",
-        title: "Monitoreo y Ajuste",
-        description: "Seguimiento de posiciones y ajuste constante de la estrategia basado en cambios de algoritmo."
+        title: "Medición mensual",
+        description: "Reporte con datos de Search Console y Analytics, y ajustes según los resultados."
       }
     ],
     faqs: [
       {
+        question: "¿Qué es el posicionamiento web o SEO?",
+        answer: "Es el conjunto de mejoras en tu página y tu presencia en internet para que Google te muestre cuando alguien busca lo que ofreces, sin pagar por cada clic."
+      },
+      {
         question: "¿Cuánto tiempo tarda en verse el resultado?",
-        answer: "El SEO es una estrategia de mediano plazo. Los primeros cambios se notan en 3 meses, con resultados sólidos a partir del sexto mes."
+        answer: "El SEO es de mediano plazo. Los primeros cambios suelen notarse alrededor del tercer mes, con resultados sólidos a partir del sexto mes."
+      },
+      {
+        question: "¿Cuánto cuesta el posicionamiento web en Colombia?",
+        answer: "Depende de la competencia de tu sector, el número de ciudades y cuánto contenido se necesita. Te damos un plan mensual con precio fijo después del diagnóstico; en el blog tenemos una guía con rangos de referencia del mercado."
       },
       {
         question: "¿Garantizan el primer lugar en Google?",
-        answer: "Nadie puede garantizar el #1 (quien lo haga miente), pero garantizamos una mejora drástica en visibilidad y tráfico calificado."
+        answer: "No. Nadie puede garantizar el primer lugar, y quien lo promete no está siendo honesto. Lo que sí hacemos es mostrarte cada mes el avance con datos reales de Google."
       },
       {
-        question: "¿Qué es el SEO Local?",
-        answer: "Es la optimización para aparecer cuando alguien busca un servicio 'cerca de mí' o en una ciudad específica (ej: Medellín, Bogotá)."
+        question: "¿Hacen SEO local en Bogotá, Medellín y otras ciudades?",
+        answer: "Sí. Trabajamos de forma remota con negocios de cualquier ciudad de Colombia y optimizamos tu perfil de empresa en Google Maps para las búsquedas de tu zona."
+      },
+      {
+        question: "¿Qué diferencia hay entre SEO y Google Ads?",
+        answer: "Con Google Ads pagas por cada clic y el tráfico se detiene cuando dejas de pagar. El SEO tarda más en arrancar, pero el tráfico sigue llegando sin pagar por clic. Muchas empresas combinan ambos."
+      },
+      {
+        question: "¿Pueden ayudarme a aparecer en ChatGPT o en las respuestas con IA de Google?",
+        answer: "Sí. El trabajo de SEO también puede cubrir la visibilidad en herramientas de IA: contenido con respuestas claras, datos estructurados y una buena reputación en internet."
       }
+    ],
+    relatedSlugs: [
+      "posicionamiento-web-en-colombia-cuanto-cuesta",
+      "cuanto-tarda-el-seo-en-dar-resultados",
+      "como-elegir-una-agencia-seo-en-colombia",
+      "por-que-negocio-no-aparece-en-google",
+      "como-posicionar-tu-negocio-en-tu-ciudad",
+      "como-aparecer-en-chatgpt-gemini-perplexity",
     ]
   }
 }

@@ -6,30 +6,31 @@ import { JsonLd } from "@/components/seo/json-ld"
 import { ORG_ID, SERVICE_CATEGORIES, SITE_URL, breadcrumbSchema, faqSchema } from "@/lib/seo"
 
 
+// Títulos ≤ ~60 caracteres con el sufijo " | Dinogrowth"; descripciones ≤ ~155 caracteres.
 const seoMeta: Record<string, { title: string; description: string }> = {
   'sitios-web': {
-    title: 'Diseño Web Profesional en Colombia — Sitios que Convierten Visitas en Clientes',
-    description: 'Creamos tu sitio web profesional en 5 a 7 días con IA. Diseño moderno, carga rápida y optimizado para Google. Para pymes y emprendedores desde $600.000 COP.',
+    title: 'Diseño de Páginas Web en Colombia en 5 Días',
+    description: 'Tu página web profesional en 5 días hábiles, desde $600.000 COP. Rápida en celular, lista para Google y con WhatsApp. El código es tuyo al 100%.',
   },
   'software-a-la-medida': {
-    title: 'Software a la Medida en Colombia — Automatización con IA para tu Negocio',
-    description: 'Desarrollamos software personalizado que automatiza tus procesos y elimina tareas manuales. Soluciones a medida para pymes colombianas con inteligencia artificial.',
+    title: 'Software a la Medida en Colombia para Pymes',
+    description: 'Sistemas a la medida para dejar el Excel y automatizar tareas con IA: inventario, pedidos, reservas e integraciones. Código 100% de tu empresa.',
   },
   'ecommerce': {
-    title: 'Tienda Online en Colombia — E-commerce Profesional desde $600k',
-    description: 'Creamos tu tienda online con carrito, pagos (PSE, Nequi, Wompi) y catálogo en menos de 7 días. Vende 24/7 sin depender de Instagram o WhatsApp.',
+    title: 'Tienda Online en Colombia con PSE, Nequi y Tarjeta',
+    description: 'Crea tu tienda online propia con pagos por PSE, Nequi y tarjeta (Wompi, Bold, PayU). Sin comisión por venta a una plataforma. Desde $600.000 COP.',
   },
   'mvp': {
-    title: 'Desarrollo de MVP en Colombia — Lanza tu Idea en Tiempo Récord con IA',
-    description: 'Validamos tu idea de negocio digital con un MVP funcional en días. Menos inversión, más velocidad. Tecnología moderna y escalable desde el primer día.',
+    title: 'Desarrollo de MVP en Colombia en 15 a 30 Días',
+    description: 'Lanza la primera versión de tu app o plataforma en 15 a 30 días y valídala con usuarios reales antes de invertir de más. El código es tuyo al 100%.',
   },
   'webmaster': {
-    title: 'Webmaster Profesional en Colombia — Mantenimiento Web Mensual',
-    description: 'Tu sitio web siempre activo, seguro y actualizado. Servicio de webmaster proactivo para pymes colombianas. Soporte prioritario y reportes mensuales.',
+    title: 'Servicio de Webmaster y Mantenimiento Web',
+    description: 'Servicio de webmaster mensual: copias de seguridad, actualizaciones, seguridad, velocidad y cambios en tu página web, con reporte de lo que se hizo.',
   },
   'seo': {
-    title: 'Posicionamiento SEO en Colombia — Aparece en Google y Atrae Clientes',
-    description: 'Posicionamos tu negocio en los primeros resultados de Google con SEO técnico y de contenido. Más tráfico orgánico, menos dependencia de la publicidad pagada.',
+    title: 'Posicionamiento Web en Colombia — Consultoría SEO',
+    description: 'Posicionamiento web para pymes en Colombia: SEO técnico, contenido y Google Maps en Bogotá, Medellín y tu ciudad. Reportes mensuales con datos reales.',
   },
 }
 
@@ -66,10 +67,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) notFound()
 
   // Enlazado interno servicio → blog: las guías de los temas que alimentan este servicio.
+  // Primero las guías escogidas a mano (service.relatedSlugs); si faltan, se completa por categoría.
   const categories = SERVICE_CATEGORIES[slug] ?? []
-  const relatedPosts = getAllPosts()
-    .filter((p) => categories.includes(p.category))
-    .slice(0, 3)
+  const allPosts = getAllPosts()
+  const picked = (service.relatedSlugs ?? [])
+    .map((s) => allPosts.find((p) => p.slug === s))
+    .filter((p): p is (typeof allPosts)[number] => Boolean(p))
+  const fill = allPosts.filter((p) => categories.includes(p.category) && !picked.includes(p))
+  const relatedPosts = [...picked, ...fill]
+    .slice(0, 6)
     .map(({ slug, title, excerpt, category }) => ({ slug, title, excerpt, category }))
 
   const meta = seoMeta[slug] ?? { title: service.title, description: service.subtitle }
@@ -79,7 +85,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       "@context": "https://schema.org",
       "@type": "Service",
       "@id": `${url}#service`,
-      name: service.title,
+      name: service.h1 ?? service.title,
       description: meta.description,
       url,
       serviceType: service.title,

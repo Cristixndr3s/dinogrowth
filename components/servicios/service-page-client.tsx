@@ -213,7 +213,7 @@ export function ServicePageClient({ slug, relatedPosts = [] }: { slug: string; r
             </motion.div>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight mb-8">
-              {service.title}
+              {service.h1 ?? service.title}
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
               className="text-xl md:text-2xl text-white/70 leading-relaxed mb-12 text-pretty">
@@ -221,7 +221,7 @@ export function ServicePageClient({ slug, relatedPosts = [] }: { slug: string; r
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="https://wa.me/573116710009?text=Hola%2C%20quiero%20cotizar%20un%20proyecto."
+              <a href={`https://wa.me/573116710009?text=${encodeURIComponent(`Hola, quiero cotizar: ${service.title}.`)}`}
                 target="_blank" rel="noopener noreferrer"
                 className="group px-8 py-4 bg-primary text-white font-medium rounded-full flex items-center gap-2 transition-all hover:shadow-[0_0_30px_rgba(0,157,237,0.4)]">
                 Cotizar proyecto
@@ -234,6 +234,19 @@ export function ServicePageClient({ slug, relatedPosts = [] }: { slug: string; r
           </div>
         </div>
       </section>
+
+      {service.intro && service.intro.length > 0 && (
+        <section className="py-16 border-t border-white/5">
+          <div className="container mx-auto px-6 max-w-4xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">En pocas palabras</h2>
+            <div className="space-y-4">
+              {service.intro.map((paragraph, i) => (
+                <p key={i} className="text-lg text-white/70 leading-relaxed">{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-20 bg-card/30 border-y border-white/5">
         <div className="container mx-auto px-6">
@@ -385,7 +398,7 @@ export function ServicePageClient({ slug, relatedPosts = [] }: { slug: string; r
         <div className="bg-gradient-to-br from-primary to-primary/80 rounded-[2.5rem] p-12 md:p-20 text-center relative overflow-hidden">
           <div className="relative z-10 max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-6xl font-bold text-white mb-8">¿Listo para dar el siguiente paso?</h2>
-            <p className="text-xl text-white/90 mb-12">Agenda una sesión de descubrimiento y descubre cómo podemos transformar tu negocio con tecnología de clase mundial.</p>
+            <p className="text-xl text-white/90 mb-12">Escríbenos por WhatsApp, cuéntanos qué necesitas y te respondemos con un precio cerrado y un plazo claro.</p>
             <a href="https://wa.me/573116710009?text=Hola%2C%20quiero%20hablar%20con%20un%20experto%20de%20dinogrowth."
               target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-10 py-5 bg-white text-primary font-bold rounded-full hover:scale-105 transition-all shadow-xl">
