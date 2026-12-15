@@ -1,0 +1,129 @@
+---
+title: "Mi página web no aparece en Google: cómo saber si está indexada y arreglarlo"
+excerpt: "Si tu página web no sale en Google, primero comprueba si Google la tiene guardada. Te mostramos 3 pruebas gratuitas y qué hacer según el resultado."
+date: "2026-05-11"
+readTime: "9 min"
+category: "SEO"
+image: "/images/blog/mi-pagina-web-no-aparece-en-google.jpg"
+author: "dinogrowth"
+authorRole: "Agencia Digital IA"
+featured: false
+faq:
+  - q: "¿Qué significa que una página esté indexada?"
+    a: "Que Google la visitó, la leyó y la guardó en su índice, que es la base de datos de la que salen los resultados de búsqueda. Una página que no está indexada no puede aparecer en Google, por mucho que la busques."
+  - q: "¿Cómo sé si Google indexó mi página web?"
+    a: "Escribe site:tudominio.com en Google. Si salen páginas de tu sitio, Google las tiene. Para revisar una página concreta, usa la herramienta de inspección de URLs de Google Search Console: te dice si está indexada y, si no, por qué."
+  - q: "¿Cuánto tarda Google en indexar una página nueva?"
+    a: "Puede tardar desde unas horas hasta varias semanas. Lo aceleras registrando el sitio en Search Console, enviando el mapa del sitio (sitemap.xml) y enlazando la página nueva desde otras páginas de tu web que ya estén indexadas."
+  - q: "¿Qué significa 'Rastreada: actualmente sin indexar'?"
+    a: "Que Google visitó la página pero decidió no guardarla, normalmente porque no le pareció suficientemente útil o porque se parece mucho a otras páginas. La solución es mejorar el contenido: hacerlo más completo, original y útil, y enlazarlo desde otras páginas de tu sitio."
+  - q: "¿Sirve pedir indexación muchas veces?"
+    a: "No. Pedir indexación varias veces para la misma página no la acelera. Si Google ya la rastreó y no la indexó, el problema es de calidad o técnico, y hay que arreglar la causa antes de volver a solicitarla."
+---
+
+Tienes página web. La pagaste, la revisaste, está publicada. Pero cuando la buscas en Google, no aparece.
+
+Antes de culpar al diseñador o al algoritmo, hay una pregunta que lo aclara casi todo: **¿Google tiene guardada tu página o no?** En esta guía te mostramos cómo comprobarlo en 2 minutos y qué hacer en cada caso.
+
+> **Respuesta rápida:** busca `site:tudominio.com` en Google. Si no sale nada, Google no ha indexado tu web: regístrala en Google Search Console, envía el mapa del sitio y revisa que no tenga una etiqueta "noindex" activada. Si sí sale pero no apareces al buscar lo que vendes, el problema no es de indexación sino de posicionamiento: necesitas mejor contenido, más páginas por servicio y más autoridad.
+
+## Indexar no es lo mismo que posicionar
+
+Son dos problemas distintos y conviene separarlos:
+
+- **Indexación:** Google conoce tu página y la tiene guardada. Es el requisito mínimo.
+- **Posicionamiento:** en qué lugar sale tu página cuando alguien busca algo. Depende de la competencia, la calidad del contenido y la autoridad de tu sitio.
+
+Si no estás indexado, no hay posicionamiento posible. Por eso se revisa primero.
+
+## Prueba 1: el comando site:
+
+Abre Google (mejor en una ventana de incógnito) y escribe:
+
+```
+site:tudominio.com
+```
+
+Por ejemplo, `site:minegocio.com.co`.
+
+| Resultado | Qué significa |
+|---|---|
+| No sale ninguna página | Google no ha indexado tu sitio |
+| Salen algunas páginas, pero faltan otras | Indexación parcial: revisa las que faltan |
+| Salen todas tus páginas | Estás indexado; tu problema es de posicionamiento |
+
+Este comando da una idea general, no un número exacto. Para el detalle, usa la siguiente prueba.
+
+## Prueba 2: inspección de URLs en Search Console
+
+**Google Search Console** es la herramienta gratuita de Google para dueños de sitios web. Si no la tienes configurada, hazlo ahora: es la única forma de ver tu web como la ve Google. Te explicamos cómo en nuestra [guía de Search Console para dueños de negocio](/blog/google-search-console-guia-duenos-de-negocio).
+
+Una vez dentro:
+
+1. Pega la dirección completa de tu página en la barra de búsqueda de arriba.
+2. Lee el resultado:
+   - **"La URL está en Google"**: está indexada.
+   - **"La URL no está en Google"**: no está indexada, y debajo te dice por qué.
+
+## Prueba 3: el informe de indexación de páginas
+
+En Search Console, entra a **Indexación → Páginas**. Verás cuántas páginas están indexadas y una lista de **motivos** por los que otras no lo están. Estos son los más comunes y qué hacer con cada uno:
+
+### "Excluida por la etiqueta noindex"
+
+Tu página le dice a Google "no me muestres". Pasa mucho en WordPress cuando queda activada la opción **"Disuadir a los motores de búsqueda de indexar este sitio"** (Ajustes → Lectura), o en plantillas que la dejan puesta mientras se construye el sitio.
+
+**Solución:** quita la etiqueta y solicita la indexación desde la inspección de URLs.
+
+### "Bloqueada por robots.txt"
+
+El archivo `robots.txt` (en `tudominio.com/robots.txt`) le prohíbe a Google entrar. Si ves `Disallow: /` debajo de `User-agent: *`, está bloqueando todo el sitio.
+
+**Solución:** pide a quien administra tu web que corrija el archivo.
+
+### "Descubierta: actualmente sin indexar"
+
+Google sabe que la página existe, pero todavía no la ha visitado. Es normal en sitios nuevos o con poca autoridad.
+
+**Solución:** enlázala desde tu página de inicio u otras páginas importantes, inclúyela en el mapa del sitio y ten paciencia.
+
+### "Rastreada: actualmente sin indexar"
+
+Google la leyó y decidió no guardarla. Es la señal de que **no le pareció suficientemente útil**. Suele pasar con páginas muy cortas, textos genéricos o contenido parecido a otras páginas.
+
+**Solución:** mejora el contenido. Que responda una pregunta concreta mejor que lo que ya existe, con información propia, ejemplos y datos de tu negocio.
+
+### "Página alternativa con etiqueta canónica adecuada" o "Duplicada"
+
+Google encontró varias versiones de la misma página (con y sin `www`, con y sin `https`, con parámetros) y eligió una. Normalmente no es un problema, siempre que la elegida sea la correcta.
+
+### "Error de servidor (5xx)" o "No se ha encontrado (404)"
+
+La página falla o no existe. Revisa tu hosting y corrige o redirige las páginas rotas.
+
+## Cómo acelerar la indexación (lo que sí funciona)
+
+1. **Envía tu mapa del sitio** en Search Console (Indexación → Sitemaps). Suele estar en `tudominio.com/sitemap.xml`.
+2. **Solicita indexación** para las páginas importantes desde la inspección de URLs. Una vez por página basta.
+3. **Enlaza internamente**: cada página nueva debe estar enlazada desde al menos otra página que ya esté indexada.
+4. **Consigue menciones externas**: un enlace desde tu Perfil de Empresa en Google, tus redes o un directorio ayuda a que Google descubra tu sitio.
+5. **Asegúrate de que tu web cargue rápido y funcione en celular.**
+
+## Lo que no funciona
+
+- **Pedir indexación todos los días.** No acelera nada.
+- **Pagar Google Ads para "aparecer".** Los anuncios no afectan la indexación ni el posicionamiento gratuito.
+- **Copiar textos de otras páginas** para tener más contenido. Google ya los tiene.
+- **Crear decenas de páginas casi iguales** cambiando solo el nombre de la ciudad. Google las detecta como poco útiles.
+
+## ¿Estás indexado pero no apareces?
+
+Entonces tu problema es de posicionamiento: Google te tiene, pero no te considera la mejor respuesta. Lee nuestra guía completa de [por qué tu negocio no aparece en Google: 10 causas](/blog/por-que-negocio-no-aparece-en-google), donde cubrimos contenido, palabras clave y autoridad.
+
+## Te decimos qué le pasa a tu web, gratis
+
+Envíanos tu dominio por WhatsApp y revisamos cuántas páginas tiene indexadas Google, si hay algún bloqueo técnico y qué arreglar primero. Gratis.
+
+Si prefieres que nos encarguemos, conoce nuestro servicio de [posicionamiento SEO](/servicios/seo) o el de [webmaster](/servicios/webmaster) para el mantenimiento técnico de tu sitio.
+
+**[Pedir diagnóstico gratis de mi web por WhatsApp →](https://wa.me/573116710009?text=Hola%2C%20quiero%20el%20diagn%C3%B3stico%20gratis%3A%20mi%20p%C3%A1gina%20web%20no%20aparece%20en%20Google)**

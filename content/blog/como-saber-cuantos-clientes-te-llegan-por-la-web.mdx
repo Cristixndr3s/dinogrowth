@@ -1,0 +1,99 @@
+---
+title: "Cómo saber cuántos clientes te llegan por la web (WhatsApp, formularios y llamadas)"
+excerpt: "Si no mides los contactos, no sabes si tu web funciona. Te explicamos cómo medir clics en WhatsApp, formularios y llamadas en Google Analytics, y cómo conectar eso con ventas reales."
+date: "2026-11-05"
+readTime: "9 min"
+category: "Presencia Digital"
+image: "/images/blog/como-saber-cuantos-clientes-te-llegan-por-la-web.jpg"
+author: "dinogrowth"
+authorRole: "Agencia Digital IA"
+featured: false
+faq:
+  - q: "¿Cómo mido los clics en el botón de WhatsApp de mi web?"
+    a: "Creando un evento en Google Analytics 4 que se registre cada vez que alguien hace clic en un enlace de WhatsApp (los que empiezan por wa.me o api.whatsapp.com). Se puede hacer con Google Tag Manager o con código en la web. Luego marcas ese evento como evento clave para verlo en los informes de conversiones."
+  - q: "¿Cómo sé si un cliente llegó por la web o por otro lado?"
+    a: "Además de medir en Analytics, usa un mensaje prellenado distinto en el botón de WhatsApp de la web (por ejemplo, 'Hola, vengo de la página web'), pregunta '¿cómo nos conociste?' al cerrar la venta y anota la fuente en tu registro de clientes."
+  - q: "¿Qué es una conversión en una página web?"
+    a: "Es una acción valiosa que realiza un visitante: escribir por WhatsApp, enviar un formulario, llamar, agendar una cita o comprar. Medir conversiones permite saber qué canales y qué páginas generan clientes, no solo visitas."
+  - q: "¿Un clic en WhatsApp significa un cliente?"
+    a: "No siempre. Algunas personas hacen clic y no escriben, o escriben y no compran. Por eso conviene comparar los clics medidos en Analytics con los chats que realmente recibes y con las ventas cerradas, para conocer la tasa real de cada paso."
+---
+
+"¿La página web me está trayendo clientes?" Si no puedes responder con un número, no estás solo. La mayoría de webs de pymes en Colombia mide visitas, pero no contactos.
+
+Y sin esa cifra, no sabes si invertir más en la web, cambiarla o dejarla así. Aquí te explicamos cómo medirlo.
+
+> **Respuesta rápida:** para saber cuántos clientes te llegan por la web, configura en Google Analytics 4 eventos para (1) clics en WhatsApp, (2) formularios enviados y (3) clics en el teléfono, y márcalos como **eventos clave**. Complementa con un mensaje prellenado propio en el botón de WhatsApp de la web y la pregunta "¿cómo nos conociste?" al vender. Así conectas visitas → contactos → ventas.
+
+## El embudo que quieres ver
+
+| Paso | Dónde se mide |
+|---|---|
+| Visitas | Google Analytics |
+| Contactos (WhatsApp, formulario, llamada) | Eventos clave en Google Analytics |
+| Conversaciones reales | Tu WhatsApp o CRM |
+| Ventas | Tu registro de ventas |
+
+Con los cuatro números puedes calcular cuánto vale cada visita y dónde se pierde la gente.
+
+## 1. Medir clics en WhatsApp
+
+Es el contacto más común en Colombia. Opciones:
+
+- **Con Google Tag Manager:** crea un activador de "clic en enlace" cuya URL contenga `wa.me` o `api.whatsapp.com`, y una etiqueta de evento de GA4 (por ejemplo, `whatsapp_click`).
+- **Con código en la web:** tu desarrollador puede enviar el evento a GA4 cada vez que alguien toca un enlace de WhatsApp, indicando desde qué sección de la página fue.
+
+Luego, en GA4: **Administrar → Eventos → marcar como evento clave**.
+
+**Consejo:** registra también desde qué parte de la página fue el clic (botón flotante, encabezado, sección de precios). Así sabes qué botón funciona.
+
+## 2. Medir formularios
+
+El evento debe registrarse **cuando el formulario se envía correctamente**, no cuando se hace clic en "Enviar" (que puede fallar). Nómbralo, por ejemplo, `generate_lead`, y márcalo como evento clave.
+
+## 3. Medir llamadas
+
+Mide los clics en enlaces `tel:` de la misma forma que WhatsApp. No sabrás si la llamada se completó, pero sí cuántas personas lo intentaron desde la web.
+
+## 4. Mensaje prellenado propio para la web
+
+En el botón de WhatsApp de tu web, usa un mensaje que solo salga de ahí:
+
+```
+https://wa.me/57XXXXXXXXXX?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web
+```
+
+Cuando te llegue un chat con ese texto, sabes que vino de la web. Puedes usar textos distintos por página o servicio para saber cuál genera más.
+
+## 5. Pregunta "¿cómo nos conociste?"
+
+Al cerrar una venta, pregúntalo y anótalo. Es la forma más simple de conectar la web con ventas reales, sobre todo cuando el cliente visitó la web y después llamó o llegó al local.
+
+## Cómo leer los resultados
+
+En GA4, en **Adquisición de tráfico**, agrega la columna de **eventos clave**. Verás cuántos contactos vino de cada canal:
+
+| Canal | Usuarios | Clics WhatsApp | Formularios | Tasa de contacto |
+|---|---|---|---|---|
+| Google orgánico | 400 | 18 | 4 | 5,5 % |
+| Redes sociales | 250 | 5 | 1 | 2,4 % |
+| Directo | 600 | 3 | 0 | 0,5 % |
+
+*(Valores de ejemplo.)*
+
+En este ejemplo, Google trae menos visitas que "Directo", pero muchos más contactos. Y un "Directo" alto con casi cero contactos suele ser tráfico de bots.
+
+## Qué hacer con estos datos
+
+- **Página con muchas visitas y pocos contactos:** revisa el mensaje y el botón. Ideas en [por qué tu web tiene visitas pero no genera clientes](/blog/pagina-web-con-visitas-pero-sin-clientes).
+- **Canal con buena tasa de contacto:** invierte más ahí.
+- **Botón que nadie usa:** muévelo o cámbialo.
+- **Muchos clics en WhatsApp, pocos chats reales:** revisa que el enlace funcione en todos los celulares.
+
+Para leer el resto de métricas, sigue [Google Analytics 4: las 5 métricas que importan](/blog/google-analytics-4-metricas-que-importan).
+
+## Te lo configuramos
+
+Revisamos tu web y te dejamos medidos los clics en WhatsApp, formularios y llamadas, con un tablero para ver cuántos contactos te llegan cada mes. Escríbenos. Si estás haciendo una web nueva, en nuestros [sitios web](/servicios/sitios-web) la medición viene incluida.
+
+**[Configurar la medición de mi web →](https://wa.me/573116710009?text=Hola%2C%20quiero%20medir%20cu%C3%A1ntos%20clientes%20me%20llegan%20por%20la%20web)**
