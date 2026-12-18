@@ -18,7 +18,7 @@ export const BRAND = {
   image: `${SITE_URL}/og-image.jpg`,
   /** Perfiles oficiales: pie de página y `sameAs` de los datos estructurados. */
   social: {
-    facebook: "https://www.facebook.com/1382845094921269",
+    facebook: "https://www.facebook.com/dinogrowth/",
     instagram: "https://www.instagram.com/dinogrowth_ai/",
     linkedin: "https://www.linkedin.com/company/dinogrowth/",
   },
