@@ -1,4 +1,5 @@
-import { Instagram, Linkedin, Twitter } from "lucide-react"
+import { Facebook, Instagram, Linkedin } from "lucide-react"
+import { BRAND } from "@/lib/seo"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -20,14 +21,16 @@ export function Footer() {
           {/* Social Links */}
           <div className="flex items-center gap-4">
             {[
-              { icon: Instagram, href: "#", label: "Instagram" },
-              { icon: Linkedin, href: "#", label: "LinkedIn" },
-              { icon: Twitter, href: "#", label: "Twitter" },
+              { icon: Facebook, href: BRAND.social.facebook, label: "Facebook" },
+              { icon: Instagram, href: BRAND.social.instagram, label: "Instagram" },
+              { icon: Linkedin, href: BRAND.social.linkedin, label: "LinkedIn" },
             ].map((social) => (
               <a
                 key={social.label}
                 href={social.href}
-                aria-label={social.label}
+                aria-label={`Dinogrowth en ${social.label}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full border border-[#009ded22] flex items-center justify-center text-white/50 hover:text-primary hover:border-primary/50 transition-all duration-300"
               >
                 <social.icon className="w-5 h-5" />

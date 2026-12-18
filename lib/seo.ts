@@ -16,6 +16,12 @@ export const BRAND = {
   whatsapp: "https://wa.me/573116710009",
   logo: `${SITE_URL}/icon.png`,
   image: `${SITE_URL}/og-image.jpg`,
+  /** Perfiles oficiales: pie de página y `sameAs` de los datos estructurados. */
+  social: {
+    facebook: "https://www.facebook.com/1382845094921269",
+    instagram: "https://www.instagram.com/dinogrowth_ai/",
+    linkedin: "https://www.linkedin.com/company/dinogrowth/",
+  },
 }
 
 /** Qué servicio vende cada categoría del blog (enlazado interno blog → servicio). */
@@ -52,6 +58,7 @@ export function organizationSchema() {
     description: BRAND.description,
     email: BRAND.email,
     telephone: BRAND.telephone,
+    sameAs: Object.values(BRAND.social),
     priceRange: "$$",
     areaServed: { "@type": "Country", name: "Colombia" },
     address: { "@type": "PostalAddress", addressCountry: "CO" },
