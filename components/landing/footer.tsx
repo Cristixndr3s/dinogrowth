@@ -28,7 +28,7 @@ export function Footer() {
           <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
               <p className="max-w-xs text-2xl font-semibold leading-tight tracking-tight">
-                Sitios web, tiendas y software con IA, listos en días.
+                IA aplicada a tu negocio: web, tiendas, software y asistentes que trabajan por ti.
               </p>
               <a href={waLink("Hola, quiero cotizar un proyecto.")} target="_blank" rel="noopener noreferrer" className="btn-lime mt-6">
                 Cotizar proyecto

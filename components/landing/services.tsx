@@ -4,50 +4,63 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 import { ArrowUpRight, Code2, Layout, Rocket, Search, ShieldCheck, ShoppingCart } from "lucide-react"
 
+const GROUPS = [
+  { key: "clientes", label: "Conseguir clientes" },
+  { key: "operar", label: "Operar con IA" },
+  { key: "crecer", label: "Crecer sin parar" },
+] as const
+
 const services = [
   {
     slug: "sitios-web",
+    group: "clientes",
     icon: Layout,
-    title: "Sitios web de alto impacto",
-    description: "Páginas que no solo se ven bien: venden. Rápidas en celular, listas para Google y conectadas a tu WhatsApp.",
+    title: "Sitios web que venden",
+    description: "Páginas rápidas en celular, listas para Google y conectadas a tu WhatsApp. Tu web, en línea en 5 días.",
     tags: ["Corporativos", "Landing pages", "Portafolios"],
   },
   {
-    slug: "software-a-la-medida",
-    icon: Code2,
-    title: "Software a la medida",
-    description: "Deja el Excel. Sistemas de inventario, pedidos y reservas que automatizan tu operación con IA.",
-    tags: ["Automatización", "Integraciones", "IA"],
-  },
-  {
     slug: "ecommerce",
+    group: "clientes",
     icon: ShoppingCart,
-    title: "E-commerce",
+    title: "Tiendas online",
     description: "Tu tienda propia con pagos por PSE, Nequi y tarjeta (Wompi, Bold), sin comisión por venta a una plataforma.",
     tags: ["Pasarelas", "Envíos", "Catálogo"],
   },
   {
-    slug: "mvp",
-    icon: Rocket,
-    title: "Desarrollo de MVP",
-    description: "Lanza la primera versión de tu app o plataforma y valídala con usuarios reales antes de invertir de más.",
-    tags: ["Startups", "Apps", "Validación"],
-  },
-  {
-    slug: "webmaster",
-    icon: ShieldCheck,
-    title: "Webmaster proactivo",
-    description: "Copias de seguridad, actualizaciones, seguridad y cambios mes a mes, con reporte de lo que se hizo.",
-    tags: ["Mantenimiento", "Seguridad", "Soporte"],
-  },
-  {
     slug: "seo",
+    group: "clientes",
     icon: Search,
     title: "Posicionamiento SEO",
     description: "Aparece donde te buscan tus clientes: Google, Maps y los asistentes de IA. Con reportes de datos reales.",
     tags: ["SEO técnico", "Contenido", "Google Maps"],
   },
+  {
+    slug: "software-a-la-medida",
+    group: "operar",
+    icon: Code2,
+    title: "Software y automatización con IA",
+    description: "Deja el Excel. Inventario, pedidos, reservas y asistentes que hacen las tareas repetitivas por ti.",
+    tags: ["Automatización", "Integraciones", "Agentes de IA"],
+  },
+  {
+    slug: "mvp",
+    group: "operar",
+    icon: Rocket,
+    title: "Producto nuevo (MVP)",
+    description: "Lanza la primera versión de tu app o plataforma y valídala con usuarios reales antes de invertir de más.",
+    tags: ["Startups", "Apps", "Validación"],
+  },
+  {
+    slug: "webmaster",
+    group: "crecer",
+    icon: ShieldCheck,
+    title: "Operación y mejora mensual",
+    description: "Copias de seguridad, seguridad, cambios y mejoras mes a mes, con reporte de lo que se hizo y lo que se logró.",
+    tags: ["Mantenimiento", "Mejoras", "Reportes"],
+  },
 ]
+
 
 export function Services() {
   return (
@@ -60,7 +73,7 @@ export function Services() {
           </h2>
         </div>
         <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-          Soluciones digitales que facturan: tecnología con IA para que obtengas resultados profesionales en tiempo récord.
+          Organizado por lo que tu negocio necesita: conseguir clientes, operar con IA y crecer mes a mes.
         </p>
       </div>
 
@@ -81,7 +94,7 @@ export function Services() {
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-primary transition-colors duration-300 group-hover:bg-lime group-hover:text-ink">
                   <s.icon className="h-5 w-5" />
                 </span>
-                <span className="eyebrow text-muted-foreground group-hover:text-white/40">0{i + 1}</span>
+                <span className="eyebrow text-muted-foreground group-hover:text-white/40">{GROUPS.find((g) => g.key === s.group)?.label}</span>
               </div>
               <div className="mt-16">
                 <h3 className="flex items-center justify-between gap-4 text-2xl font-semibold text-ink transition-colors group-hover:text-white">

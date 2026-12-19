@@ -5,27 +5,21 @@ import { motion } from "framer-motion"
 const steps = [
   {
     number: "01",
-    title: "Briefing inteligente",
-    description: "Analizamos tu nicho, tu competencia y tus objetivos con ayuda de modelos de IA.",
-    time: "Día 1",
+    title: "Entender",
+    description: "Conocemos tu negocio, tus clientes y dónde se pierde tiempo o dinero. Definimos qué vamos a medir.",
+    time: "Semana 1",
   },
   {
     number: "02",
-    title: "Prototipo express",
-    description: "Estructura y diseño de alta fidelidad listos para tu revisión en menos de 48 horas.",
-    time: "Día 2",
+    title: "Construir",
+    description: "Diseñamos y desarrollamos con IA y revisión humana. Una web sale en 5 días; los proyectos de IA, según su alcance.",
+    time: "Días, no meses",
   },
   {
     number: "03",
-    title: "Desarrollo de alto nivel",
-    description: "Código limpio, rápido y optimizado para celulares, con estándares internacionales.",
-    time: "Días 3–4",
-  },
-  {
-    number: "04",
-    title: "Lanzamiento",
-    description: "Tu sitio al aire, medido y configurado para empezar a recibir clientes de inmediato.",
-    time: "Día 5",
+    title: "Operar",
+    description: "Lo ponemos a trabajar, lo medimos y lo mejoramos cada mes, con reporte de resultados.",
+    time: "Cada mes",
   },
 ]
 
@@ -38,15 +32,15 @@ export function Workflow() {
             <div>
               <p className="eyebrow text-white/50">• Proceso</p>
               <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.02] sm:text-6xl">
-                Tu web a la velocidad <span className="text-lime">de la IA.</span>
+                Entender. Construir. <span className="text-lime">Operar.</span>
               </h2>
             </div>
             <p className="max-w-md text-base leading-relaxed text-white/60">
-              Un flujo de trabajo que nos permite entregar calidad de agencia en una fracción del tiempo tradicional.
+              Nuestro método: no entregamos y desaparecemos. Construimos rápido con IA y nos quedamos para que funcione.
             </p>
           </div>
 
-          <ol className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-3">
             {steps.map((step, i) => (
               <motion.li
                 key={step.number}

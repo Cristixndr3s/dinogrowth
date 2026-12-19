@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 }
 import { Hero } from "@/components/landing/hero"
 import { About } from "@/components/landing/about"
+import { Experience } from "@/components/landing/experience"
 import { Services } from "@/components/landing/services"
 import { Workflow } from "@/components/landing/workflow"
 import { BlogSection } from "@/components/landing/blog-section"
@@ -28,14 +29,14 @@ import { WhatsAppButton } from "@/components/landing/whatsapp-button"
 import { getAllPosts } from "@/lib/blog"
 
 export default function Home() {
-  const allPosts = getAllPosts()
-  const posts = allPosts.slice(0, 6)
+  const posts = getAllPosts().slice(0, 6)
 
   return (
     <main className="min-h-screen bg-background overflow-x-hidden">
       <Header overlay />
       <Hero />
-      <About guideCount={allPosts.length} />
+      <About />
+      <Experience />
       <Services />
       <Workflow />
       <BlogSection posts={posts} />

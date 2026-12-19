@@ -59,9 +59,9 @@ function OrderCard() {
 function SpeedCard() {
   return (
     <div className="w-44 rounded-2xl bg-lime p-4 text-left text-ink shadow-[0_30px_60px_-25px_rgba(4,89,184,0.5)]">
-      <p className="eyebrow text-ink/60">Entrega</p>
-      <p className="mt-2 text-4xl font-semibold tracking-tight">5 días</p>
-      <p className="text-[11px] text-ink/70">de la idea a tu web en línea</p>
+      <p className="eyebrow text-ink/60">Atención</p>
+      <p className="mt-2 text-4xl font-semibold tracking-tight">24/7</p>
+      <p className="text-[11px] text-ink/70">tu asistente responde aunque estés cerrado</p>
     </div>
   )
 }
@@ -73,27 +73,27 @@ export function Hero() {
         <div className="mx-auto max-w-7xl px-5 pb-10 pt-32 text-center md:px-8 md:pb-0 md:pt-40">
           <motion.p {...fade(0.05)} className="eyebrow inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-white/90 ring-1 ring-white/25 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-            Agencia digital con IA · Colombia
+            IA aplicada para negocios · Colombia
           </motion.p>
 
           <motion.h1 {...fade(0.12)} className="mx-auto mt-6 max-w-4xl text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl lg:text-[5.2rem]">
-            Tu sitio web profesional
-            <span className="block text-white/70">listo en 5 días</span>
+            IA que trabaja
+            <span className="block text-white/70">en tu negocio.</span>
           </motion.h1>
 
           <motion.p {...fade(0.2)} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
-            Diseñamos y desarrollamos sitios, tiendas y software con el poder de la IA. Más rápido que una agencia
-            tradicional, más profesional que un freelancer. Desde $600k.
+            Construimos y operamos la tecnología que te trae clientes y te ahorra horas: tu web, tu tienda y
+            asistentes de IA en WhatsApp. Un equipo humano responde por cada resultado.
           </motion.p>
 
           <motion.div {...fade(0.28)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={waLink("Hola, vi tu sitio y quiero lanzar mi proyecto.")}
+              href={waLink("Hola, quiero poner la IA a trabajar en mi negocio.")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-lime !pr-2"
             >
-              Lanzar mi proyecto
+              Hablemos de tu negocio
               <span className="btn-dot"><ArrowUpRight className="h-3.5 w-3.5" /></span>
             </a>
             <a href="#servicios" className="btn-ghost-light">Ver servicios</a>
