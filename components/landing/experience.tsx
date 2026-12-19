@@ -66,12 +66,7 @@ const DURATION = 7000 // ms por proyecto
 /** Pantallita que se desplaza sola por la captura de la página. */
 function ScrollingScreen({ src, title, active }: { src: string; title: string; active: boolean }) {
   return (
-    <div className="overflow-hidden rounded-xl bg-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-1 ring-black/10">
-      <div className="flex items-center gap-1.5 border-b border-black/5 bg-[#f4f5f7] px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-black/15" />
-        <span className="h-2 w-2 rounded-full bg-black/15" />
-        <span className="h-2 w-2 rounded-full bg-black/15" />
-      </div>
+    <div className="overflow-hidden rounded-2xl bg-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-[3px] ring-white">
       <div className="relative aspect-[16/10] overflow-hidden [container-type:size]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -180,11 +175,7 @@ export function Experience() {
                     <div className="w-[62%] max-w-[300px] sm:w-[36%] sm:max-w-[340px]">
                       <ScrollingScreen src={p.page} title={p.title} active={active && !reduce} />
                     </div>
-                    <div className="sm:pb-1">
-                      <p className="eyebrow text-white/70">{p.role}</p>
-                      <h3 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">{p.title}</h3>
-                      <p className="mt-3 hidden max-w-md text-sm leading-relaxed text-white/80 lg:block">{p.text}</p>
-                    </div>
+                    <h3 className="text-3xl font-semibold leading-tight tracking-tight text-white sm:pb-1 md:text-5xl">{p.title}</h3>
                   </div>
                 </button>
               </motion.div>
