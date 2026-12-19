@@ -180,9 +180,9 @@
   margin-bottom: -2px;
   animation: dino-run 11s ease-in-out infinite;
 }
-.dino-hop {
-  transform-origin: 50% 100%;
-  animation: dino-hop 0.36s ease-in-out infinite;
+.dino-walk {
+  background: url('/mascota/dino-camina.webp') 0 0 / 800% 100% no-repeat;
+  animation: dino-walk 0.56s steps(8) infinite;
 }
 @keyframes dino-run {
   0%   { left: 0%;               transform: scaleX(1)  translateY(0); }
@@ -195,14 +195,12 @@
   92%  { left: 0%;               transform: scaleX(-1) translateY(0); }
   96%, 100% { left: 0%;          transform: scaleX(1)  translateY(0); }
 }
-@keyframes dino-hop {
-  0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
-  25%      { transform: translateY(-4px) rotate(-6deg) scaleY(1.03); }
-  50%      { transform: translateY(0) rotate(0deg) scaleY(0.94); }
-  75%      { transform: translateY(-3px) rotate(5deg) scaleY(1.02); }
+@keyframes dino-walk {
+  from { background-position-x: 0%; }
+  to   { background-position-x: 114.2857%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dino-runner, .dino-hop { animation: none; }
+  .dino-runner, .dino-walk { animation: none; }
   .animate-float, .animate-marquee, .animate-scan { animation: none; }
 }
