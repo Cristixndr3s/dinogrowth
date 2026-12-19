@@ -2,134 +2,102 @@
 
 import { motion } from "framer-motion"
 import Link from "next/link"
-import { 
-  Palette, 
-  Code2, 
-  Rocket, 
-  ShoppingCart, 
-  ShieldCheck, 
-  Search,
-  Layout,
-  ArrowRight
-} from "lucide-react"
+import { ArrowUpRight, Code2, Layout, Rocket, Search, ShieldCheck, ShoppingCart } from "lucide-react"
 
 const services = [
   {
     slug: "sitios-web",
     icon: Layout,
-    title: "Sitios Web de Alto Impacto",
-    description: "Diseñamos portales corporativos que no solo se ven bien, sino que venden. Estructuras de clase mundial optimizadas con IA para maximizar la conversión y velocidad.",
+    title: "Sitios web de alto impacto",
+    description: "Páginas que no solo se ven bien: venden. Rápidas en celular, listas para Google y conectadas a tu WhatsApp.",
+    tags: ["Corporativos", "Landing pages", "Portafolios"],
   },
   {
     slug: "software-a-la-medida",
     icon: Code2,
-    title: "Software a la Medida",
-    description: "Automatizamos y escalamos tu operación con soluciones personalizadas. Arquitecturas modernas diseñadas para adaptarse al crecimiento específico de tu negocio.",
+    title: "Software a la medida",
+    description: "Deja el Excel. Sistemas de inventario, pedidos y reservas que automatizan tu operación con IA.",
+    tags: ["Automatización", "Integraciones", "IA"],
   },
   {
     slug: "ecommerce",
     icon: ShoppingCart,
-    title: "E-commerce Escalable",
-    description: "Domina el comercio electrónico en Colombia. Tiendas online de alto rendimiento con integración total de pasarelas de pago (Bold, Wompi) y logística.",
+    title: "E-commerce",
+    description: "Tu tienda propia con pagos por PSE, Nequi y tarjeta (Wompi, Bold), sin comisión por venta a una plataforma.",
+    tags: ["Pasarelas", "Envíos", "Catálogo"],
   },
   {
     slug: "mvp",
     icon: Rocket,
     title: "Desarrollo de MVP",
-    description: "Acelera tu llegada al mercado. Desarrollamos productos mínimos viables potenciados por IA para validar tu modelo de negocio en tiempo récord y con menor inversión.",
+    description: "Lanza la primera versión de tu app o plataforma y valídala con usuarios reales antes de invertir de más.",
+    tags: ["Startups", "Apps", "Validación"],
   },
   {
     slug: "webmaster",
     icon: ShieldCheck,
-    title: "Webmaster Proactivo",
-    description: "Mantenimiento especializado para que tu sitio nunca se detenga. Seguridad blindada, actualizaciones constantes y soporte técnico dedicado para tu tranquilidad.",
+    title: "Webmaster proactivo",
+    description: "Copias de seguridad, actualizaciones, seguridad y cambios mes a mes, con reporte de lo que se hizo.",
+    tags: ["Mantenimiento", "Seguridad", "Soporte"],
   },
   {
     slug: "seo",
     icon: Search,
     title: "Posicionamiento SEO",
-    description: "Aparece donde están las búsquedas de tus clientes. Estrategias de SEO técnico y de contenido para dominar tu nicho y reducir tu dependencia de la publicidad pagada.",
+    description: "Aparece donde te buscan tus clientes: Google, Maps y los asistentes de IA. Con reportes de datos reales.",
+    tags: ["SEO técnico", "Contenido", "Google Maps"],
   },
 ]
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-}
-
 export function Services() {
   return (
-    <section id="servicios" className="py-20 md:py-32">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 md:mb-20"
-        >
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[0.9] text-balance">
-            Soluciones digitales
-            <span className="block mt-2 text-primary">que facturan</span>
+    <section id="servicios" className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="eyebrow text-muted-foreground">• Servicios</p>
+          <h2 className="mt-4 text-4xl font-semibold leading-[1.02] text-ink sm:text-6xl">
+            Lo que construimos.
           </h2>
-          <p className="mt-6 text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
-            Potenciamos tu negocio con tecnología IA para que obtengas resultados 
-            profesionales en tiempo récord y al mejor precio del mercado.
-          </p>
-        </motion.div>
+        </div>
+        <p className="max-w-md text-base leading-relaxed text-muted-foreground">
+          Soluciones digitales que facturan: tecnología con IA para que obtengas resultados profesionales en tiempo récord.
+        </p>
+      </div>
 
-        {/* Services Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {services.map((service, index) => (
-            <Link key={index} href={`/servicios/${service.slug}`}>
-              <motion.div
-                variants={itemVariants}
-                whileHover={{ scale: 1.02, y: -5 }}
-                transition={{ duration: 0.3 }}
-                className="group relative h-full p-8 rounded-2xl bg-card/50 backdrop-blur-sm border border-[#009ded22] hover:border-primary/40 transition-all duration-300"
-              >
-                {/* Glow effect on hover */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                <div className="relative z-10">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
-                    <service.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  
-                  <h3 className="text-xl font-semibold text-white mb-3 flex items-center justify-between">
-                    {service.title}
-                    <ArrowRight className="w-4 h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-primary" />
-                  </h3>
-                  
-                  <p className="text-sm text-white/80 leading-relaxed">
-                    {service.description}
-                  </p>
+      <div className="mt-14 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((s, i) => (
+          <motion.div
+            key={s.slug}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, delay: (i % 3) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link
+              href={`/servicios/${s.slug}`}
+              className="group flex h-full flex-col rounded-3xl bg-card p-7 transition-colors duration-300 hover:bg-ink"
+            >
+              <div className="flex items-start justify-between">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-primary transition-colors duration-300 group-hover:bg-lime group-hover:text-ink">
+                  <s.icon className="h-5 w-5" />
+                </span>
+                <span className="eyebrow text-muted-foreground group-hover:text-white/40">0{i + 1}</span>
+              </div>
+              <div className="mt-16">
+                <h3 className="flex items-center justify-between gap-4 text-2xl font-semibold text-ink transition-colors group-hover:text-white">
+                  {s.title}
+                  <ArrowUpRight className="h-5 w-5 shrink-0 opacity-30 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime group-hover:opacity-100" />
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-white/65">{s.description}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {s.tags.map((t) => (
+                    <span key={t} className="rounded-full bg-white px-2.5 py-1 text-[11px] text-ink/70 transition-colors group-hover:bg-white/10 group-hover:text-white/70">{t}</span>
+                  ))}
                 </div>
-              </motion.div>
+              </div>
             </Link>
-          ))}
-        </motion.div>
+          </motion.div>
+        ))}
       </div>
     </section>
   )

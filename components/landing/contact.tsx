@@ -1,32 +1,27 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Mail, Phone, MapPin, Send } from "lucide-react"
+import Image from "next/image"
+import { ArrowUpRight, Mail, Phone, Send } from "lucide-react"
 import { useState } from "react"
 import { sendGAEvent } from "@next/third-parties/google"
+import { waLink } from "@/lib/site"
+
+const fieldCls =
+  "w-full rounded-2xl border border-border bg-white px-4 py-3.5 text-ink placeholder:text-ink/35 transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
 
 export function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-  })
-
-  const [focused, setFocused] = useState<string | null>(null)
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" })
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus("loading")
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       })
-
       if (res.ok) {
         setStatus("success")
         // Conversión: solo cuenta cuando el correo se envió de verdad.
@@ -43,209 +38,75 @@ export function Contact() {
     }
   }
 
+  const set = (k: keyof typeof formData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setFormData({ ...formData, [k]: e.target.value })
+
   return (
-    <section id="contacto" className="py-20 md:py-32 relative">
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 md:mb-20"
-        >
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[0.9] text-balance">
-            Hablemos de
-            <span className="block mt-2 text-primary">tu proyecto</span>
-          </h2>
-          <p className="mt-6 text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
-            Estamos listos para escuchar tus ideas y convertirlas en realidad. 
-            Contáctanos y comencemos a crear algo extraordinario juntos.
-          </p>
-        </motion.div>
+    <section id="contacto" className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        {/* Panel de cielo con el Dino */}
+        <div className="sky relative flex min-h-[520px] flex-col justify-between overflow-hidden rounded-[28px] p-8 text-white md:p-10">
+          <div>
+            <p className="eyebrow text-white/80">• Contacto</p>
+            <h2 className="mt-4 max-w-md text-4xl font-semibold leading-[1.02] sm:text-5xl">Hablemos de tu proyecto.</h2>
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-white/85">
+              Cuéntanos qué necesitas y te respondemos con un precio cerrado y un plazo claro.
+            </p>
+            <a href={waLink("Hola, quiero hablar de mi proyecto con Dinogrowth.")} target="_blank" rel="noopener noreferrer" className="btn-lime mt-8 !pr-2">
+              Escribir por WhatsApp
+              <span className="btn-dot"><ArrowUpRight className="h-3.5 w-3.5" /></span>
+            </a>
+          </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 max-w-6xl mx-auto">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-            className="space-y-8"
-          >
-            <div>
-              <h3 className="text-2xl font-semibold text-white mb-6">Información de contacto</h3>
-              <p className="text-white/70 leading-relaxed">
-                Nuestro equipo está disponible para responder todas tus preguntas 
-                y guiarte en el proceso de transformación digital de tu negocio.
-              </p>
-            </div>
+          <div className="relative z-10 space-y-2 text-sm">
+            <a href="mailto:hablemos@dinogrowth.com" className="flex items-center gap-3 text-white/90 hover:text-white">
+              <Mail className="h-4 w-4" /> hablemos@dinogrowth.com
+            </a>
+            <a href="tel:+573116710009" className="flex items-center gap-3 text-white/90 hover:text-white">
+              <Phone className="h-4 w-4" /> +57 311 671 0009
+            </a>
+            <p className="eyebrow pt-2 text-white/70">100% remoto, 0% excusas</p>
+          </div>
 
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-white/60">Email</p>
-                  <p className="text-white">hablemos@dinogrowth.com</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <Phone className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-white/60">Teléfono</p>
-                  <p className="text-white">+57 311 671 0009</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-white/60">Filosofía</p>
-                  <p className="text-white">100% remoto, 0% excusas</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Name Field */}
-              <div className="relative">
-                <input
-                  type="text"
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  onFocus={() => setFocused("name")}
-                  onBlur={() => setFocused(null)}
-                  className="peer w-full px-4 py-4 bg-card/50 border border-[#009ded22] rounded-xl text-white placeholder-transparent focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all duration-300"
-                  placeholder="Nombre completo"
-                  required
-                />
-                <label
-                  htmlFor="name"
-                  className={`absolute left-4 transition-all duration-300 pointer-events-none ${
-                    focused === "name" || formData.name
-                      ? "-top-2.5 text-xs bg-background px-2 text-primary"
-                      : "top-4 text-white/50"
-                  }`}
-                >
-                  Nombre completo
-                </label>
-              </div>
-
-              {/* Email Field */}
-              <div className="relative">
-                <input
-                  type="email"
-                  id="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  onFocus={() => setFocused("email")}
-                  onBlur={() => setFocused(null)}
-                  className="peer w-full px-4 py-4 bg-card/50 border border-[#009ded22] rounded-xl text-white placeholder-transparent focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all duration-300"
-                  placeholder="Correo electrónico"
-                  required
-                />
-                <label
-                  htmlFor="email"
-                  className={`absolute left-4 transition-all duration-300 pointer-events-none ${
-                    focused === "email" || formData.email
-                      ? "-top-2.5 text-xs bg-background px-2 text-primary"
-                      : "top-4 text-white/50"
-                  }`}
-                >
-                  Correo electrónico
-                </label>
-              </div>
-
-              {/* Phone Field */}
-              <div className="relative">
-                <input
-                  type="tel"
-                  id="phone"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  onFocus={() => setFocused("phone")}
-                  onBlur={() => setFocused(null)}
-                  className="peer w-full px-4 py-4 bg-card/50 border border-[#009ded22] rounded-xl text-white placeholder-transparent focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all duration-300"
-                  placeholder="Teléfono"
-                />
-                <label
-                  htmlFor="phone"
-                  className={`absolute left-4 transition-all duration-300 pointer-events-none ${
-                    focused === "phone" || formData.phone
-                      ? "-top-2.5 text-xs bg-background px-2 text-primary"
-                      : "top-4 text-white/50"
-                  }`}
-                >
-                  Teléfono (opcional)
-                </label>
-              </div>
-
-              {/* Message Field */}
-              <div className="relative">
-                <textarea
-                  id="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  onFocus={() => setFocused("message")}
-                  onBlur={() => setFocused(null)}
-                  className="peer w-full px-4 py-4 bg-card/50 border border-[#009ded22] rounded-xl text-white placeholder-transparent focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all duration-300 resize-none"
-                  placeholder="Cuéntanos sobre tu proyecto"
-                  required
-                />
-                <label
-                  htmlFor="message"
-                  className={`absolute left-4 transition-all duration-300 pointer-events-none ${
-                    focused === "message" || formData.message
-                      ? "-top-2.5 text-xs bg-background px-2 text-primary"
-                      : "top-4 text-white/50"
-                  }`}
-                >
-                  Cuéntanos sobre tu proyecto
-                </label>
-              </div>
-
-              {/* Submit Button */}
-              <motion.button
-                type="submit"
-                disabled={status === "loading"}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full py-4 bg-gradient-to-r from-primary to-primary/80 rounded-xl text-white font-medium flex items-center justify-center gap-2 hover:shadow-[0_0_30px_rgba(0,157,237,0.4)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                <Send className="w-4 h-4" />
-                {status === "loading" ? "Enviando..." : "Enviar mensaje"}
-              </motion.button>
-
-              {status === "success" && (
-                <p className="text-center text-green-400 text-sm">
-                  ¡Mensaje enviado! Te respondemos pronto.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="text-center text-red-400 text-sm">
-                  Hubo un error. Escríbenos directo a hablemos@dinogrowth.com
-                </p>
-              )}
-            </form>
-          </motion.div>
+          <Image
+            src="/mascota/dino-saludando.webp"
+            alt="Dino saludando"
+            width={602}
+            height={822}
+            className="pointer-events-none absolute -bottom-6 right-2 h-auto w-40 sm:w-52 md:right-6 md:w-60"
+          />
         </div>
+
+        {/* Formulario */}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4 rounded-[28px] bg-card p-8 md:p-10">
+          <p className="eyebrow text-muted-foreground">O déjanos un mensaje</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-medium text-ink">Nombre completo</span>
+              <input type="text" value={formData.name} onChange={set("name")} className={fieldCls} placeholder="Tu nombre" required autoComplete="name" />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-sm font-medium text-ink">Teléfono <span className="text-muted-foreground">(opcional)</span></span>
+              <input type="tel" value={formData.phone} onChange={set("phone")} className={fieldCls} placeholder="+57" autoComplete="tel" />
+            </label>
+          </div>
+          <label className="block">
+            <span className="mb-1.5 block text-sm font-medium text-ink">Correo electrónico</span>
+            <input type="email" value={formData.email} onChange={set("email")} className={fieldCls} placeholder="tu@correo.com" required autoComplete="email" />
+          </label>
+          <label className="block flex-1">
+            <span className="mb-1.5 block text-sm font-medium text-ink">Cuéntanos sobre tu proyecto</span>
+            <textarea rows={6} value={formData.message} onChange={set("message")} className={`${fieldCls} h-[calc(100%-1.9rem)] min-h-40 resize-none`} placeholder="¿Qué quieres construir?" required />
+          </label>
+          <button type="submit" disabled={status === "loading"} className="btn-ink mt-2 w-full !py-4 disabled:cursor-not-allowed disabled:opacity-60">
+            <Send className="h-4 w-4" />
+            {status === "loading" ? "Enviando..." : "Enviar mensaje"}
+          </button>
+          <p aria-live="polite" className="text-center text-sm">
+            {status === "success" && <span className="text-[#1a7f45]">¡Mensaje enviado! Te respondemos pronto.</span>}
+            {status === "error" && <span className="text-destructive">Hubo un error. Escríbenos directo a hablemos@dinogrowth.com</span>}
+          </p>
+        </form>
       </div>
     </section>
   )

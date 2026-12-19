@@ -7,11 +7,12 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <main className="min-h-screen bg-background overflow-x-hidden">
       <Header />
-      <section className="pt-32 pb-20 md:pt-40">
-        <div className="container mx-auto px-6 max-w-3xl">
-          <h1 className="text-4xl md:text-5xl font-bold text-white">{title}</h1>
-          <p className="mt-4 text-sm text-white/50">Última actualización: {updated}</p>
-          <div className="mt-10 space-y-8 text-white/75 leading-relaxed [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white [&_h2]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-primary [&_a]:underline">
+      <section className="pt-32 pb-24 md:pt-40">
+        <div className="mx-auto max-w-3xl px-5 md:px-8">
+          <p className="eyebrow text-muted-foreground">• Legal</p>
+          <h1 className="mt-4 text-4xl font-semibold text-ink md:text-6xl">{title}</h1>
+          <p className="mt-4 text-sm text-muted-foreground">Última actualización: {updated}</p>
+          <div className="mt-12 space-y-8 leading-relaxed text-ink/75 [&_a]:text-primary [&_a]:underline [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
             {children}
           </div>
         </div>

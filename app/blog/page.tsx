@@ -29,22 +29,16 @@ export default function BlogPage() {
     <main className="min-h-screen bg-background overflow-x-hidden">
       <Header />
 
-      <section className="pt-32 pb-16 md:pt-40 md:pb-20 relative">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 blur-[150px] rounded-full" />
-
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.9]">
-              Nuestro
-              <span className="block mt-2 text-primary">Blog</span>
-            </h1>
-            <p className="mt-6 text-lg md:text-xl text-white/70 leading-relaxed">
-              Insights, tendencias y estrategias para impulsar tu presencia digital en Colombia y LATAM.
-            </p>
-          </div>
-
-          <BlogList posts={posts} />
+      <section className="mx-auto max-w-7xl px-5 pb-16 pt-32 md:px-8 md:pt-40">
+        <div className="max-w-3xl">
+          <p className="eyebrow text-muted-foreground">• Blog</p>
+          <h1 className="mt-4 text-5xl font-semibold leading-[1.02] text-ink md:text-7xl">Guías para crecer.</h1>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+            Ideas, tendencias y estrategias para impulsar tu presencia digital en Colombia y LATAM.
+          </p>
         </div>
+
+        <BlogList posts={posts} />
       </section>
 
       <Footer />

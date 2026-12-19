@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Lexend_Deca } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import Script from 'next/script'
@@ -8,10 +8,8 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { organizationSchema, websiteSchema } from '@/lib/seo'
 import './globals.css'
 
-const lexendDeca = Lexend_Deca({ 
-  subsets: ["latin"],
-  variable: '--font-lexend-deca'
-});
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dinogrowth.com'),
@@ -78,7 +76,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </Script>
         )}
       </head>
-      <body className={`${lexendDeca.variable} font-sans antialiased`}>
+      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {process.env.NODE_ENV === 'production' && (
           <noscript>

@@ -1,121 +1,137 @@
 "use client"
 
+import Image from "next/image"
 import { motion } from "framer-motion"
-import { ArrowRight, Sparkles } from "lucide-react"
-import FloatingLines from "@/components/floating-lines"
+import { ArrowUpRight, Check, MessageCircle, Search, ShoppingBag, TrendingUp } from "lucide-react"
+import { waLink } from "@/lib/site"
+
+const fade = (delay: number) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+})
+
+/** Tarjetas de producto que flotan sobre el cielo: muestran lo que entregamos. */
+function ChatCard() {
+  return (
+    <div className="w-60 rounded-2xl bg-white p-4 text-left shadow-[0_30px_60px_-25px_rgba(4,89,184,0.55)]">
+      <div className="flex items-center gap-2">
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-[#25D366] text-white"><MessageCircle className="h-3.5 w-3.5" /></span>
+        <div>
+          <p className="text-xs font-semibold text-ink">Asistente de tu negocio</p>
+          <p className="text-[10px] text-[#1a9e52]">en línea</p>
+        </div>
+      </div>
+      <div className="mt-3 space-y-1.5 text-[11px] leading-snug">
+        <p className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm bg-card px-3 py-2 text-ink/80">¿Tienen cita para el sábado?</p>
+        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-[#dcf8c6] px-3 py-2 text-ink/80">Sí, a las 10:00 o 3:00 p. m. ¿Cuál te reservo?</p>
+      </div>
+    </div>
+  )
+}
+
+function RankCard() {
+  return (
+    <div className="w-56 rounded-2xl bg-white p-4 text-left shadow-[0_30px_60px_-25px_rgba(4,89,184,0.55)]">
+      <div className="flex items-center gap-2 rounded-full bg-card px-3 py-1.5 text-[10px] text-ink/60">
+        <Search className="h-3 w-3" /> tu negocio cerca de mí
+      </div>
+      <p className="mt-3 text-sm font-semibold leading-tight tracking-tight text-ink">Listo para Google, Maps y ChatGPT</p>
+      <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-lime px-2 py-0.5 text-[10px] font-medium text-ink"><TrendingUp className="h-3 w-3" /> SEO desde el día 1</span>
+    </div>
+  )
+}
+
+function OrderCard() {
+  return (
+    <div className="w-52 rounded-2xl bg-ink p-4 text-left text-white shadow-[0_30px_60px_-25px_rgba(11,11,12,0.6)]">
+      <div className="flex items-center justify-between">
+        <ShoppingBag className="h-4 w-4 text-lime" />
+        <span className="eyebrow text-white/50">Nuevo pedido</span>
+      </div>
+      <p className="mt-4 text-sm font-medium">Pago aprobado</p>
+      <p className="text-[11px] text-white/55">PSE · Nequi · Tarjeta</p>
+      <div className="mt-3 flex items-center gap-1.5 text-[11px] text-lime"><Check className="h-3.5 w-3.5" /> Confirmación enviada</div>
+    </div>
+  )
+}
+
+function SpeedCard() {
+  return (
+    <div className="w-44 rounded-2xl bg-lime p-4 text-left text-ink shadow-[0_30px_60px_-25px_rgba(4,89,184,0.5)]">
+      <p className="eyebrow text-ink/60">Entrega</p>
+      <p className="mt-2 text-4xl font-semibold tracking-tight">5 días</p>
+      <p className="text-[11px] text-ink/70">de la idea a tu web en línea</p>
+    </div>
+  )
+}
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-20 md:py-32">
-      {/* Floating Lines Background */}
-      <div className="absolute inset-0 z-0">
-        <FloatingLines
-          linesGradient={["#004d7a", "#003360", "#001f40", "#000d1a"]}
-          enabledWaves={["bottom", "middle", "top"]}
-          lineCount={[4, 6, 3]}
-          lineDistance={[8, 5, 10]}
-          animationSpeed={0.6}
-          interactive={true}
-          bendRadius={5.0}
-          bendStrength={-0.5}
-          mouseDamping={0.05}
-          parallax={true}
-          parallaxStrength={0.15}
-          mixBlendMode="screen"
-        />
-      </div>
-
-      <div className="relative z-10 container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-6xl mx-auto text-center"
-        >
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 mb-8"
-          >
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm text-white/80">Agencia Digital Potenciada por IA en Colombia</span>
-          </motion.div>
-
-          {/* Main Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.9] tracking-tight"
-          >
-            Tu sitio web profesional
-            <span className="block mt-2 bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent">
-              listo en 5 días
-            </span>
-          </motion.h1>
-
-          {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="mt-8 text-lg md:text-[1.2rem] text-white/80 leading-relaxed max-w-2xl mx-auto text-pretty"
-          >
-            Diseñamos y desarrollamos sitios de clase mundial con el poder de la IA. 
-            Más rápido que una agencia tradicional, más profesional que un freelancer. Desde $600k.
+    <section className="p-2 md:p-3">
+      <div className="sky rounded-[28px] md:rounded-[36px]">
+        <div className="mx-auto max-w-7xl px-5 pb-10 pt-32 text-center md:px-8 md:pb-0 md:pt-40">
+          <motion.p {...fade(0.05)} className="eyebrow inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-white/90 ring-1 ring-white/25 backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+            Agencia digital con IA · Colombia
           </motion.p>
 
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
-            {/* Primary CTA */}
+          <motion.h1 {...fade(0.12)} className="mx-auto mt-6 max-w-4xl text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl lg:text-[5.2rem]">
+            Tu sitio web profesional
+            <span className="block text-white/70">listo en 5 días</span>
+          </motion.h1>
+
+          <motion.p {...fade(0.2)} className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
+            Diseñamos y desarrollamos sitios, tiendas y software con el poder de la IA. Más rápido que una agencia
+            tradicional, más profesional que un freelancer. Desde $600k.
+          </motion.p>
+
+          <motion.div {...fade(0.28)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href="https://wa.me/573116710009?text=Hola%2C%20vi%20tu%20sitio%20y%20quiero%20lanzar%20mi%20proyecto."
+              href={waLink("Hola, vi tu sitio y quiero lanzar mi proyecto.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative px-8 py-4 bg-gradient-to-r from-primary to-primary/80 rounded-full text-white font-medium overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,157,237,0.4)]"
+              className="btn-lime !pr-2"
             >
-              <span className="relative z-10 flex items-center gap-2">
-                Lanzar mi proyecto ya
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </span>
+              Lanzar mi proyecto
+              <span className="btn-dot"><ArrowUpRight className="h-3.5 w-3.5" /></span>
             </a>
-
-            {/* Secondary CTA */}
-            <a
-              href="/blog"
-              className="px-8 py-4 rounded-full border border-primary/30 text-white font-medium transition-all duration-300 hover:border-primary hover:bg-primary/10"
-            >
-              Ver blog y casos
-            </a>
+            <a href="#servicios" className="btn-ghost-light">Ver servicios</a>
           </motion.div>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-            className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12"
-          >
-            {[
-              { value: "5 Días", label: "Tiempo de Entrega" },
-              { value: "100%", label: "Optimización SEO" },
-              { value: "$600k", label: "Precios desde" },
-              { value: "IA Powered", label: "Tecnología de Punta" },
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-primary">{stat.value}</div>
-                <div className="mt-2 text-sm text-white/60">{stat.label}</div>
-              </div>
-            ))}
+          {/* Escena: tarjetas de lo que entregamos + el Dino trabajando */}
+          <motion.div {...fade(0.4)} className="relative mx-auto mt-14 hidden h-[330px] max-w-6xl md:block">
+            <div className="absolute left-0 top-16 -rotate-6"><SpeedCard /></div>
+            <div className="absolute left-[14%] top-2 -rotate-2"><ChatCard /></div>
+            <div className="absolute right-[15%] top-0 rotate-2"><RankCard /></div>
+            <div className="absolute right-0 top-20 rotate-6"><OrderCard /></div>
+            <div className="absolute bottom-0 left-1/2 w-[300px] -translate-x-1/2">
+              <Image
+                src="/mascota/dino-portatil.webp"
+                alt="Dino, la mascota de Dinogrowth, trabajando en su portátil"
+                width={765}
+                height={791}
+                priority
+                className="h-auto w-full drop-shadow-[0_30px_40px_rgba(4,89,184,0.35)]"
+              />
+            </div>
           </motion.div>
-        </motion.div>
+
+          {/* En celular: el Dino y dos tarjetas */}
+          <motion.div {...fade(0.4)} className="relative mx-auto mt-10 flex flex-col items-center md:hidden">
+            <Image
+              src="/mascota/dino-portatil.webp"
+              alt="Dino, la mascota de Dinogrowth, trabajando en su portátil"
+              width={765}
+              height={791}
+              priority
+              className="h-auto w-56"
+            />
+            <div className="-mt-6 flex gap-3">
+              <SpeedCard />
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

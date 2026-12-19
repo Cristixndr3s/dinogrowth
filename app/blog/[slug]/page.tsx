@@ -11,13 +11,6 @@ import { servicesData } from "@/lib/services"
 import { JsonLd } from "@/components/seo/json-ld"
 import { BRAND, CATEGORY_SERVICE, ORG_ID, SITE_URL, breadcrumbSchema, faqSchema } from "@/lib/seo"
 
-const categoryColors: Record<string, string> = {
-  "Presencia Digital": "bg-blue-500/20 text-blue-400",
-  "SEO": "bg-green-500/20 text-green-400",
-  "IA para Negocios": "bg-purple-500/20 text-purple-400",
-  "Ventas Online": "bg-orange-500/20 text-orange-400",
-  "Casos de Éxito": "bg-pink-500/20 text-pink-400",
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -99,160 +92,111 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <Header />
 
       {/* Hero */}
-      <section className="pt-32 pb-12 md:pt-40 md:pb-16 relative">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 blur-[150px] rounded-full" />
-        <div className="container mx-auto px-6 relative z-10">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-white/60 hover:text-primary transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Volver al blog
-          </Link>
+      <section className="mx-auto max-w-7xl px-5 pb-10 pt-32 md:px-8 md:pt-40">
+        <Link href="/blog" className="eyebrow inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-ink">
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Volver al blog
+        </Link>
 
-          <div className="max-w-4xl">
-            <span className={`inline-block px-4 py-1.5 text-sm font-medium rounded-full mb-6 ${categoryColors[frontmatter.category] || "bg-primary/20 text-primary"}`}>
-              {frontmatter.category}
-            </span>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-8">
-              {frontmatter.title}
-            </h1>
-            <div className="flex flex-wrap items-center gap-6 text-white/60">
-              <div>
-                <p className="text-sm text-white font-medium">{frontmatter.author}</p>
-                <p className="text-xs text-white/50">{frontmatter.authorRole}</p>
-              </div>
-              <span className="flex items-center gap-2">
-                <Calendar className="w-4 h-4" />
-                {frontmatter.updated ? `Actualizado: ${frontmatter.updated}` : frontmatter.date}
-              </span>
-              <span className="flex items-center gap-2">
-                <Clock className="w-4 h-4" />
-                {frontmatter.readTime} lectura
-              </span>
+        <div className="mt-8 max-w-4xl">
+          <p className="eyebrow text-primary">{frontmatter.category}</p>
+          <h1 className="mt-4 text-4xl font-semibold leading-[1.05] text-ink md:text-6xl">{frontmatter.title}</h1>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
+            <div>
+              <p className="font-medium text-ink">{frontmatter.author}</p>
+              <p className="text-xs">{frontmatter.authorRole}</p>
             </div>
+            <span className="flex items-center gap-2">
+              <Calendar className="h-4 w-4" />
+              {frontmatter.updated ? `Actualizado: ${frontmatter.updated}` : frontmatter.date}
+            </span>
+            <span className="flex items-center gap-2">
+              <Clock className="h-4 w-4" />
+              {frontmatter.readTime} de lectura
+            </span>
           </div>
         </div>
       </section>
 
-      {/* Featured Image */}
-      <section className="pb-12 md:pb-16">
-        <div className="container mx-auto px-6">
-          <div className="relative h-64 md:h-[600px] bg-card rounded-3xl overflow-hidden border border-[#009ded22]">
-            {frontmatter.image ? (
-              <Image
-                src={frontmatter.image}
-                alt={frontmatter.title}
-                fill
-                className="object-cover"
-                priority
-              />
-            ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-card">
-                <div className="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="text-6xl font-bold text-primary">{frontmatter.category.charAt(0)}</span>
-                </div>
-              </div>
-            )}
+      {/* Imagen principal */}
+      {frontmatter.image && (
+        <section className="mx-auto max-w-7xl px-5 pb-14 md:px-8">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl bg-card md:aspect-[21/9]">
+            <Image src={frontmatter.image} alt={frontmatter.title} fill sizes="(min-width:1280px) 1216px, 100vw" className="object-cover" priority />
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Content */}
-      <section className="pb-20 md:pb-32">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-[1fr_320px] gap-12 lg:gap-16">
-            {/* MDX Content */}
-            <article className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-p:text-white/80 prose-li:text-white/80 prose-strong:text-white prose-a:text-primary prose-hr:border-white/10 prose-th:text-white prose-td:text-white/80">
-              <MDXRemote source={content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+      {/* Contenido */}
+      <section className="mx-auto max-w-7xl px-5 pb-24 md:px-8 md:pb-32">
+        <div className="grid gap-12 lg:grid-cols-[1fr_300px] lg:gap-20">
+          <article className="prose prose-lg max-w-[72ch] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-ink prose-p:text-ink/80 prose-li:text-ink/80 prose-strong:text-ink prose-a:text-primary prose-a:underline-offset-4 prose-hr:border-border prose-th:text-ink prose-td:text-ink/80 prose-blockquote:border-l-primary prose-blockquote:text-ink/70 prose-img:rounded-2xl">
+            <MDXRemote source={content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
 
-              {frontmatter.faq?.length ? (
-                <section aria-labelledby="faq" className="not-prose mt-16">
-                  <h2 id="faq" className="text-2xl md:text-3xl font-bold text-white mb-6">Preguntas frecuentes</h2>
-                  <div className="space-y-4">
-                    {frontmatter.faq.map(({ q, a }) => (
-                      <details key={q} className="group rounded-2xl border border-[#009ded22] bg-card/50 p-5 open:border-primary/30">
-                        <summary className="cursor-pointer list-none text-lg font-medium text-white flex justify-between gap-4">
-                          {q}
-                          <span className="text-primary transition-transform group-open:rotate-45">+</span>
-                        </summary>
-                        <p className="mt-3 text-white/80 leading-relaxed">{a}</p>
-                      </details>
-                    ))}
-                  </div>
-                </section>
-              ) : null}
-
-              {service && serviceSlug ? (
-                <aside className="not-prose mt-16 rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/15 to-card/80 p-8">
-                  <p className="text-sm uppercase tracking-wide text-primary mb-2">Servicio relacionado</p>
-                  <h2 className="text-2xl font-bold text-white mb-3">{service.title}</h2>
-                  <p className="text-white/70 mb-6 leading-relaxed">{service.description}</p>
-                  <Link
-                    href={`/servicios/${serviceSlug}`}
-                    className="inline-block px-6 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors"
-                  >
-                    Conoce el servicio de {service.title}
-                  </Link>
-                </aside>
-              ) : null}
-            </article>
-
-            {/* Sidebar */}
-            <aside className="space-y-8">
-              {/* Share */}
-              <div className="bg-card/50 rounded-2xl border border-[#009ded22] p-6">
-                <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                  <Share2 className="w-5 h-5 text-primary" />
-                  Compartir
-                </h3>
-                <div className="flex gap-3">
-                  <button className="w-10 h-10 rounded-full bg-[#1DA1F2]/20 flex items-center justify-center text-[#1DA1F2] hover:bg-[#1DA1F2]/30 transition-colors">
-                    <Twitter className="w-5 h-5" />
-                  </button>
-                  <button className="w-10 h-10 rounded-full bg-[#0A66C2]/20 flex items-center justify-center text-[#0A66C2] hover:bg-[#0A66C2]/30 transition-colors">
-                    <Linkedin className="w-5 h-5" />
-                  </button>
-                  <button className="w-10 h-10 rounded-full bg-[#1877F2]/20 flex items-center justify-center text-[#1877F2] hover:bg-[#1877F2]/30 transition-colors">
-                    <Facebook className="w-5 h-5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Related Posts */}
-              <div className="bg-card/50 rounded-2xl border border-[#009ded22] p-6">
-                <h3 className="text-lg font-semibold text-white mb-6">Artículos relacionados</h3>
-                <div className="space-y-4">
-                  {relatedPosts.map((relatedPost) => (
-                    <Link
-                      key={relatedPost.slug}
-                      href={`/blog/${relatedPost.slug}`}
-                      className="block p-4 rounded-xl bg-background/50 border border-transparent hover:border-primary/30 transition-all duration-300 group"
-                    >
-                      <span className={`inline-block px-2 py-0.5 text-[10px] font-medium rounded-full mb-2 ${categoryColors[relatedPost.category] || "bg-primary/20 text-primary"}`}>
-                        {relatedPost.category}
-                      </span>
-                      <h4 className="text-sm font-medium text-white group-hover:text-primary transition-colors line-clamp-2">
-                        {relatedPost.title}
-                      </h4>
-                    </Link>
+            {frontmatter.faq?.length ? (
+              <section aria-labelledby="faq" className="not-prose mt-16">
+                <h2 id="faq" className="mb-6 text-3xl font-semibold text-ink">Preguntas frecuentes</h2>
+                <div className="divide-y divide-border border-y border-border">
+                  {frontmatter.faq.map(({ q, a }) => (
+                    <details key={q} className="group py-5">
+                      <summary className="flex cursor-pointer list-none justify-between gap-4 text-lg font-medium text-ink">
+                        {q}
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-card text-ink transition-transform group-open:rotate-45">+</span>
+                      </summary>
+                      <p className="mt-3 leading-relaxed text-ink/75">{a}</p>
+                    </details>
                   ))}
                 </div>
-              </div>
+              </section>
+            ) : null}
 
-              {/* CTA */}
-              <div className="bg-gradient-to-br from-primary/20 to-card/80 rounded-2xl border border-primary/30 p-6 text-center">
-                <h3 className="text-lg font-semibold text-white mb-3">¿Listo para comenzar?</h3>
-                <p className="text-sm text-white/60 mb-6">Tu sitio web en días, no en semanas.</p>
-                <Link
-                  href="/#contacto"
-                  className="inline-block w-full py-3 bg-primary text-white rounded-full font-medium hover:bg-primary/90 transition-colors"
-                >
-                  Contáctanos
+            {service && serviceSlug ? (
+              <aside className="not-prose mt-16 rounded-3xl bg-lime p-8">
+                <p className="eyebrow text-ink/60">Servicio relacionado</p>
+                <h2 className="mt-3 text-3xl font-semibold text-ink">{service.title}</h2>
+                <p className="mt-3 leading-relaxed text-ink/75">{service.description}</p>
+                <Link href={`/servicios/${serviceSlug}`} className="btn-ink mt-6">
+                  Conoce el servicio de {service.title}
                 </Link>
+              </aside>
+            ) : null}
+          </article>
+
+          <aside className="space-y-3 lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-3xl bg-card p-6">
+              <p className="eyebrow flex items-center gap-2 text-muted-foreground"><Share2 className="h-3.5 w-3.5" /> Compartir</p>
+              <div className="mt-4 flex gap-2">
+                {[
+                  { icon: Twitter, label: "X", href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(frontmatter.title)}` },
+                  { icon: Linkedin, label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}` },
+                  { icon: Facebook, label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
+                ].map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Compartir en ${s.label}`}
+                    className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink/70 transition-colors hover:bg-ink hover:text-white">
+                    <s.icon className="h-4 w-4" />
+                  </a>
+                ))}
               </div>
-            </aside>
-          </div>
+            </div>
+
+            <div className="rounded-3xl bg-card p-6">
+              <p className="eyebrow text-muted-foreground">Artículos relacionados</p>
+              <div className="mt-4 divide-y divide-border">
+                {relatedPosts.map((relatedPost) => (
+                  <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`} className="group block py-3">
+                    <span className="eyebrow text-[10px] text-primary">{relatedPost.category}</span>
+                    <h4 className="mt-1 line-clamp-2 text-sm font-medium text-ink group-hover:underline">{relatedPost.title}</h4>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="sky-soft rounded-3xl p-6 text-white">
+              <p className="text-xl font-semibold tracking-tight">¿Listo para comenzar?</p>
+              <p className="mt-2 text-sm text-white/85">Tu sitio web en días, no en semanas.</p>
+              <Link href="/#contacto" className="btn-lime mt-5 w-full">Contáctanos</Link>
+            </div>
+          </aside>
         </div>
       </section>
 

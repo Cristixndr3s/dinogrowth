@@ -4,31 +4,46 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+  Sistema de diseño Dinogrowth (rediseño 2026-12)
+  - Fondo blanco, tinta casi negra, cielo azul de marca y un acento lima.
+  - Letra: Geist (texto y títulos) y Geist Mono (etiquetas pequeñas en mayúscula).
+*/
 :root {
-  --background: #030303;
-  --foreground: #ffffff;
-  --card: #0a0a0a;
-  --card-foreground: #ffffff;
-  --popover: #0a0a0a;
-  --popover-foreground: #ffffff;
+  --background: #ffffff;
+  --foreground: #0b0b0c;
+  --card: #f4f5f7;
+  --card-foreground: #0b0b0c;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0c;
   --primary: #009ded;
   --primary-foreground: #ffffff;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #ffffff;
-  --muted: #1a1a1a;
-  --muted-foreground: rgba(255, 255, 255, 0.6);
-  --accent: #009ded;
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
+  --secondary: #f4f5f7;
+  --secondary-foreground: #0b0b0c;
+  --muted: #f4f5f7;
+  --muted-foreground: #5b6470;
+  --accent: #f4f5f7;
+  --accent-foreground: #0b0b0c;
+  --destructive: #e5484d;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 157, 237, 0.13);
-  --input: #1a1a1a;
+  --border: #e6e8ec;
+  --input: #e6e8ec;
   --ring: #009ded;
-  --radius: 0.75rem;
+  --radius: 1rem;
+
+  /* Marca */
+  --ink: #0b0b0c;
+  --ink-2: #17181a;
+  --lime: #d3f24a;
+  --lime-2: #c2e534;
+  --sky-1: #0459b8;
+  --sky-2: #0a86e4;
+  --sky-3: #6cc4f7;
 }
 
 @theme inline {
-  --font-sans: var(--font-lexend-deca), 'Lexend Deca', system-ui, sans-serif;
+  --font-sans: var(--font-geist), 'Geist', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono', ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -48,8 +63,15 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-lime: var(--lime);
+  --color-lime-2: var(--lime-2);
+  --color-sky-1: var(--sky-1);
+  --color-sky-2: var(--sky-2);
+  --color-sky-3: var(--sky-3);
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
@@ -63,9 +85,62 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.035em;
   }
   section[id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 96px;
+  }
+  ::selection {
+    background: var(--lime);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* Etiqueta pequeña tipo "• SOBRE NOSOTROS" */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em];
+  }
+
+  /* Panel de cielo: degradado azul de marca con nubes suaves */
+  .sky {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 45% at 50% 108%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(35% 25% at 12% 96%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(35% 25% at 88% 94%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(28% 18% at 78% 30%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%),
+      radial-gradient(24% 14% at 20% 42%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 48%, var(--sky-3) 100%);
+  }
+  .sky-soft {
+    background:
+      radial-gradient(70% 60% at 50% 120%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(160deg, var(--sky-1) 0%, var(--sky-2) 55%, var(--sky-3) 100%);
+  }
+
+  /* Botones */
+  .btn-lime {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all duration-200 bg-lime text-ink hover:bg-lime-2;
+  }
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all duration-200 bg-ink text-white hover:bg-ink-2;
+  }
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all duration-200 bg-white/10 text-white ring-1 ring-white/30 backdrop-blur-sm hover:bg-white/20;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-all duration-200 bg-white text-ink ring-1 ring-border hover:ring-ink/30;
+  }
+
+  /* Flecha dentro de un círculo, como en los botones de referencia */
+  .btn-dot {
+    @apply grid h-6 w-6 place-items-center rounded-full bg-ink text-lime;
   }
 }
 
@@ -73,49 +148,24 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
-
 @keyframes scan {
   0% { top: 0%; }
   100% { top: 100%; }
 }
-
 @keyframes bar-grow {
   0% { transform: scaleY(0.2); }
   100% { transform: scaleY(1); }
 }
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
-.animate-scan {
-  animation: scan 3s linear infinite;
-}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-scan { animation: scan 3s linear infinite; }
+.animate-bar { animation: bar-grow 1.5s ease-out forwards; transform-origin: bottom; }
+.animate-marquee { animation: marquee 40s linear infinite; }
 
-.animate-bar {
-  animation: bar-grow 1.5s ease-out forwards;
-  transform-origin: bottom;
-}
-
-/* Custom scrollbar for dark theme */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #030303;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1a1a1a;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #009ded;
-}
-
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-marquee, .animate-scan { animation: none; }
 }

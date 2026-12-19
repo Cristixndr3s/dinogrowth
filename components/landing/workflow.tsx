@@ -1,101 +1,72 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Search, PenTool, Code, Rocket } from "lucide-react"
 
 const steps = [
   {
-    icon: Search,
     number: "01",
-    title: "Briefing Inteligente",
-    description: "Analizamos tu nicho, competencia y objetivos en minutos usando modelos avanzados de IA.",
+    title: "Briefing inteligente",
+    description: "Analizamos tu nicho, tu competencia y tus objetivos con ayuda de modelos de IA.",
+    time: "Día 1",
   },
   {
-    icon: PenTool,
     number: "02",
-    title: "Prototipado Express",
+    title: "Prototipo express",
     description: "Estructura y diseño de alta fidelidad listos para tu revisión en menos de 48 horas.",
+    time: "Día 2",
   },
   {
-    icon: Code,
     number: "03",
-    title: "Desarrollo de Alto Nivel",
-    description: "Código limpio, ultra rápido y optimizado para móviles con estándares internacionales.",
+    title: "Desarrollo de alto nivel",
+    description: "Código limpio, rápido y optimizado para celulares, con estándares internacionales.",
+    time: "Días 3–4",
   },
   {
-    icon: Rocket,
     number: "04",
-    title: "Lanzamiento y Venta",
-    description: "Tu sitio al aire y configurado para empezar a recibir tráfico y clientes de inmediato.",
+    title: "Lanzamiento",
+    description: "Tu sitio al aire, medido y configurado para empezar a recibir clientes de inmediato.",
+    time: "Día 5",
   },
 ]
 
 export function Workflow() {
   return (
-    <section id="proceso" className="py-20 md:py-32 relative overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1/3 h-96 bg-primary/5 blur-[128px] rounded-full" />
+    <section id="proceso" className="px-2 md:px-3">
+      <div className="rounded-[28px] bg-ink px-5 py-20 text-white md:rounded-[36px] md:px-8 md:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow text-white/50">• Proceso</p>
+              <h2 className="mt-4 max-w-2xl text-4xl font-semibold leading-[1.02] sm:text-6xl">
+                Tu web a la velocidad <span className="text-lime">de la IA.</span>
+              </h2>
+            </div>
+            <p className="max-w-md text-base leading-relaxed text-white/60">
+              Un flujo de trabajo que nos permite entregar calidad de agencia en una fracción del tiempo tradicional.
+            </p>
+          </div>
 
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16 md:mb-20"
-        >
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-[0.9] text-balance">
-            Tu web a la
-            <span className="block mt-2 text-primary">velocidad de la IA</span>
-          </h2>
-          <p className="mt-6 text-lg text-white max-w-2xl mx-auto leading-relaxed">
-            Un flujo de trabajo optimizado que nos permite entregar calidad de agencia 
-            en una fracción del tiempo tradicional.
-          </p>
-        </motion.div>
-
-        {/* Horizontal Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative group"
-            >
-              {/* Connection line between cards - hidden on mobile */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-1/2 -right-3 w-6 h-px bg-gradient-to-r from-primary/40 to-primary/10" />
-              )}
-
-              <div className="relative h-full p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-[#009ded22] hover:border-primary/40 transition-all duration-300 hover:scale-[1.02]">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                <div className="relative z-10">
-                  {/* Number badge */}
-                  <span className="absolute -top-2 -right-2 text-5xl font-bold text-primary/10">
-                    {step.number}
-                  </span>
-                  
-                  {/* Icon */}
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                    <step.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  
-                  <h3 className="text-xl font-semibold text-white mb-3">
-                    {step.title}
-                  </h3>
-                  
-                  <p className="text-sm text-white leading-relaxed">
-                    {step.description}
-                  </p>
+          <ol className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, i) => (
+              <motion.li
+                key={step.number}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: i * 0.08 }}
+                className="flex min-h-72 flex-col justify-between bg-ink p-7"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-sm text-lime">{step.number}</span>
+                  <span className="eyebrow rounded-full bg-white/10 px-2.5 py-1 text-white/60">{step.time}</span>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+                <div>
+                  <h3 className="text-2xl font-semibold">{step.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/60">{step.description}</p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
