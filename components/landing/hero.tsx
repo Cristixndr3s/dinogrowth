@@ -71,12 +71,8 @@ export function Hero() {
     <section className="p-2 md:p-3">
       <div className="sky rounded-[28px] md:rounded-[36px]">
         <div className="mx-auto max-w-7xl px-5 pb-10 pt-32 text-center md:px-8 md:pb-0 md:pt-40">
-          <motion.p {...fade(0.05)} className="eyebrow inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-white/90 ring-1 ring-white/25 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-            IA aplicada para negocios · Colombia
-          </motion.p>
 
-          <motion.h1 {...fade(0.12)} className="mx-auto mt-6 max-w-4xl text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl lg:text-[5.2rem]">
+          <motion.h1 {...fade(0.12)} className="mx-auto max-w-4xl text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl lg:text-[5.2rem]">
             IA que trabaja
             <span className="block text-white/70">en tu negocio.</span>
           </motion.h1>
