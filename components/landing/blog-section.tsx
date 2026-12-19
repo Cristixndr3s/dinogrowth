@@ -21,31 +21,32 @@ export function BlogSection({ posts }: { posts: Post[] }) {
         </Link>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <Link href={`/blog/${featured.slug}`} className="group block">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-card">
-            {featured.image && (
-              <Image src={featured.image} alt={featured.title} fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-            )}
+      <div className="mt-12 grid grid-cols-1 gap-3 lg:grid-cols-[1.4fr_1fr]">
+        <Link href={`/blog/${featured.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-3xl bg-card sm:aspect-[4/3] lg:aspect-auto lg:min-h-[560px]">
+          {featured.image && (
+            <Image src={featured.image} alt={featured.title} fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-7 md:p-9">
+            <p className="eyebrow text-white/70">{featured.category}</p>
+            <h3 className="mt-3 max-w-xl text-2xl font-semibold leading-tight text-white sm:text-4xl">{featured.title}</h3>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-lime">
+              Leer guía <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
           </div>
-          <p className="eyebrow mt-5 text-muted-foreground">{featured.category}</p>
-          <h3 className="mt-2 text-2xl font-semibold leading-tight text-ink underline decoration-1 underline-offset-[6px] decoration-transparent transition-colors group-hover:decoration-ink sm:text-3xl">
-            {featured.title}
-          </h3>
         </Link>
 
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-3">
           {second && (
-            <Link href={`/blog/${second.slug}`} className="group block">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-card">
-                {second.image && (
-                  <Image src={second.image} alt={second.title} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                )}
+            <Link href={`/blog/${second.slug}`} className="group relative block aspect-[16/11] overflow-hidden rounded-3xl bg-card">
+              {second.image && (
+                <Image src={second.image} alt={second.title} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7">
+                <p className="eyebrow text-white/70">{second.category}</p>
+                <h3 className="mt-2 text-xl font-semibold leading-snug text-white sm:text-2xl">{second.title}</h3>
               </div>
-              <p className="eyebrow mt-5 text-muted-foreground">{second.category}</p>
-              <h3 className="mt-2 text-xl font-semibold leading-snug text-ink underline decoration-1 underline-offset-[5px] decoration-transparent transition-colors group-hover:decoration-ink">
-                {second.title}
-              </h3>
             </Link>
           )}
           {third && (
