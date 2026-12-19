@@ -4,6 +4,7 @@ import Image from "next/image"
 import { motion } from "framer-motion"
 import { ArrowUpRight, Check, MessageCircle, Search, ShoppingBag, TrendingUp } from "lucide-react"
 import { waLink } from "@/lib/site"
+import { DinoRunner } from "@/components/landing/dino-runner"
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
@@ -83,15 +84,17 @@ export function Hero() {
           </motion.p>
 
           <motion.div {...fade(0.28)} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <DinoRunner>
             <a
-              href={waLink("Hola, quiero poner la IA a trabajar en mi negocio.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-lime !pr-2"
-            >
-              Hablemos de tu negocio
-              <span className="btn-dot"><ArrowUpRight className="h-3.5 w-3.5" /></span>
-            </a>
+                href={waLink("Hola, quiero poner la IA a trabajar en mi negocio.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-lime !pr-2"
+              >
+                Hablemos de tu negocio
+                <span className="btn-dot"><ArrowUpRight className="h-3.5 w-3.5" /></span>
+              </a>
+            </DinoRunner>
             <a href="#servicios" className="btn-ghost-light">Ver servicios</a>
           </motion.div>
 
