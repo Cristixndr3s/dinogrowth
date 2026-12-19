@@ -160,6 +160,10 @@
   from { width: 0%; }
   to { width: 100%; }
 }
+@keyframes page-scroll {
+  0%, 6% { transform: translateY(0); }
+  94%, 100% { transform: translateY(calc(-100% + 100cqh)); }
+}
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }

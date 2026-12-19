@@ -1,13 +1,14 @@
 "use client"
 
 import Image from "next/image"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
 
 /**
  * Experiencia del fundador. Son proyectos hechos como líder técnico o especialista web
  * dentro de esas empresas y agencias, NO clientes de Dinogrowth: el texto lo dice así.
+ * Cada tarjeta muestra el banner del proyecto y una pantallita que recorre la página real.
  */
 const PROJECTS = [
   {
@@ -16,6 +17,7 @@ const PROJECTS = [
     role: "Rappi · Lead Frontend Web",
     text: "Un producto financiero que necesitaba su propio canal digital: arquitectura y experiencia definidas desde cero para convertir visitas en usuarios.",
     image: "/experiencia/rappipay.webp",
+    page: "/experiencia/rappipay-pagina.webp",
   },
   {
     title: "RappiCard",
@@ -23,6 +25,7 @@ const PROJECTS = [
     role: "Rappi · Lead Frontend Web",
     text: "Llevar una tarjeta de crédito al mercado digital: un sitio para informar, posicionar y convertir.",
     image: "/experiencia/rappicard.webp",
+    page: "/experiencia/rappicard-pagina.webp",
   },
   {
     title: "World Vision LATAM",
@@ -30,6 +33,7 @@ const PROJECTS = [
     role: "World Vision · Especialista web",
     text: "Estrategia digital para más de 7 países, con un objetivo claro por canal: generar confianza y convertirla en donaciones.",
     image: "/experiencia/world-vision.webp",
+    page: "/experiencia/world-vision-pagina.webp",
   },
   {
     title: "Hoteles Colsubsidio",
@@ -37,6 +41,7 @@ const PROJECTS = [
     role: "Colsubsidio · Transformación digital",
     text: "Rediseño completo para pasar de una página informativa a un canal que genera reservas.",
     image: "/experiencia/hoteles-colsubsidio.webp",
+    page: "/experiencia/hoteles-colsubsidio-pagina.webp",
   },
   {
     title: "Piscilago",
@@ -44,6 +49,7 @@ const PROJECTS = [
     role: "Colsubsidio · Transformación digital",
     text: "Velocidad, experiencia en celular y SEO técnico para capturar la demanda que siempre estuvo ahí.",
     image: "/experiencia/piscilago.webp",
+    page: "/experiencia/piscilago-pagina.webp",
   },
   {
     title: "Arroz Roa",
@@ -51,18 +57,41 @@ const PROJECTS = [
     role: "Flash Agencia · Desarrollo web",
     text: "Una marca con historia y sin presencia digital: sitio construido desde la arquitectura hasta el posicionamiento en Google.",
     image: "/experiencia/arroz-roa.webp",
+    page: "/experiencia/arroz-roa-pagina.webp",
   },
 ]
 
-const DURATION = 6000 // ms por proyecto
+const DURATION = 7000 // ms por proyecto
+
+/** Pantallita que se desplaza sola por la captura de la página. */
+function ScrollingScreen({ src, title, active }: { src: string; title: string; active: boolean }) {
+  return (
+    <div className="overflow-hidden rounded-xl bg-white shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)] ring-1 ring-black/10">
+      <div className="flex items-center gap-1.5 border-b border-black/5 bg-[#f4f5f7] px-3 py-2">
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+      </div>
+      <div className="relative aspect-[16/10] overflow-hidden [container-type:size]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={`Página de ${title}`}
+          loading="lazy"
+          className="absolute left-0 top-0 block w-full"
+          style={{ animation: active ? "page-scroll 16s ease-in-out infinite alternate" : "none" }}
+        />
+      </div>
+    </div>
+  )
+}
 
 export function Experience() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [tick, setTick] = useState(0) // reinicia la barra de progreso
+  const [tick, setTick] = useState(0)
   const reduce = useReducedMotion()
   const total = PROJECTS.length
-  const p = PROJECTS[index]
 
   const go = useCallback((i: number) => {
     setIndex(((i % total) + total) % total)
@@ -75,12 +104,38 @@ export function Experience() {
     return () => clearTimeout(id)
   }, [index, paused, reduce, go, tick])
 
-  const pad = (n: number) => String(n).padStart(2, "0")
+  // posición de cada tarjeta respecto a la activa: -1 izquierda, 0 centro, 1 derecha
+  const offsetOf = (i: number) => {
+    let o = i - index
+    if (o > total / 2) o -= total
+    if (o < -total / 2) o += total
+    return o
+  }
 
   return (
-    <section id="experiencia" className="px-2 py-20 md:px-3 md:py-28">
+    <section id="experiencia" className="py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow text-muted-foreground">• Experiencia</p>
+            <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.02] text-ink sm:text-6xl">
+              Experiencia de grandes marcas, <span className="text-ink/35">al alcance de tu negocio.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+            Antes de Dinogrowth, nuestro fundador lideró el desarrollo web de productos de Rappi, Colsubsidio y World Vision.
+            Ese mismo estándar llega a cada proyecto.
+          </p>
+        </div>
+      </div>
+
+      {/* Pista del carrusel: ocupa todo el ancho para que asomen las tarjetas vecinas */}
       <div
-        className="relative overflow-hidden rounded-[28px] bg-ink px-5 py-16 text-white md:rounded-[36px] md:px-10 md:py-20"
+        className="relative mt-14 overflow-hidden"
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label="Proyectos"
+        tabIndex={0}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onKeyDown={(e) => {
@@ -88,128 +143,95 @@ export function Experience() {
           if (e.key === "ArrowLeft") go(index - 1)
         }}
       >
-        {/* Cuadrícula técnica de fondo */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgba(255,255,255,.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.6)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_75%)]"
-        />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-primary/25 blur-[120px]" />
-
-        <div className="relative mx-auto max-w-7xl">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow flex items-center gap-2 text-white/50">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" /> Experiencia
-              </p>
-              <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.02] sm:text-6xl">
-                Experiencia de grandes marcas, <span className="text-white/45">al alcance de tu negocio.</span>
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-white/55">
-              Antes de Dinogrowth, nuestro fundador lideró el desarrollo web de productos de Rappi, Colsubsidio y World Vision.
-              Ese mismo estándar llega a cada proyecto.
-            </p>
-          </div>
-
-          <div className="mt-14 grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]" role="region" aria-roledescription="carrusel" aria-label="Proyectos">
-            {/* Texto del proyecto */}
-            <div className="order-2 lg:order-1">
-              <div className="flex items-baseline gap-3 font-mono">
-                <span className="text-5xl font-medium tracking-tight text-lime">{pad(index + 1)}</span>
-                <span className="text-sm text-white/35">/ {pad(total)}</span>
-              </div>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={p.title}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  aria-live="polite"
+        <div className="relative mx-auto aspect-[4/5] w-[80vw] max-w-[1200px] sm:aspect-[16/9] md:w-[76vw] lg:aspect-[2.15/1]">
+          {PROJECTS.map((p, i) => {
+            const o = offsetOf(i)
+            const active = o === 0
+            const visible = Math.abs(o) <= 1
+            return (
+              <motion.div
+                key={p.title}
+                className="absolute inset-0"
+                initial={false}
+                animate={{ x: `${o * 103}%`, scale: active ? 1 : 0.92, opacity: visible ? 1 : 0 }}
+                transition={{ duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+                style={{ zIndex: active ? 2 : 1, pointerEvents: visible ? "auto" : "none" }}
+                aria-hidden={!active}
+              >
+                <button
+                  type="button"
+                  tabIndex={visible && !active ? 0 : -1}
+                  onClick={() => !active && go(i)}
+                  className={`group relative block h-full w-full overflow-hidden rounded-[28px] bg-card text-left ${active ? "cursor-default" : "cursor-pointer"}`}
+                  aria-label={active ? p.title : `Ver ${p.title}`}
                 >
-                  <p className="eyebrow mt-8 text-white/45">{p.role}</p>
-                  <h3 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">{p.title}</h3>
-                  <p className="mt-4 max-w-md leading-relaxed text-white/65">{p.text}</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
-                      <span key={t} className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-white/70">{t}</span>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  <Image
+                    src={p.image}
+                    alt=""
+                    fill
+                    sizes="(min-width:1280px) 1200px, 86vw"
+                    className="object-cover object-[78%_center] lg:object-right"
+                    priority={i === 0}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                  {!active && <div className="absolute inset-0 bg-white/30" />}
 
-              <div className="mt-10 flex items-center gap-3">
-                <button onClick={() => go(index - 1)} aria-label="Proyecto anterior" className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-lime hover:text-lime">
-                  <ArrowLeft className="h-4 w-4" />
+                  <div className="absolute inset-x-0 bottom-0 flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:p-7 lg:p-8">
+                    <div className="w-[62%] max-w-[300px] sm:w-[36%] sm:max-w-[340px]">
+                      <ScrollingScreen src={p.page} title={p.title} active={active && !reduce} />
+                    </div>
+                    <div className="sm:pb-1">
+                      <p className="eyebrow text-white/70">{p.role}</p>
+                      <h3 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-white md:text-5xl">{p.title}</h3>
+                      <p className="mt-3 hidden max-w-md text-sm leading-relaxed text-white/80 lg:block">{p.text}</p>
+                    </div>
+                  </div>
                 </button>
-                <button onClick={() => go(index + 1)} aria-label="Proyecto siguiente" className="grid h-11 w-11 place-items-center rounded-full bg-lime text-ink transition-colors hover:bg-lime-2">
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <a href="https://cristiandres.com/" target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center gap-1.5 border-b border-white/30 pb-0.5 text-sm text-white/80 hover:border-white hover:text-white">
-                  Portafolio completo <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-
-            {/* Ventana de navegador con la imagen */}
-            <div className="order-1 lg:order-2">
-              <div className="overflow-hidden rounded-2xl bg-ink-2 shadow-[0_40px_100px_-30px_rgba(0,157,237,0.45)] ring-1 ring-white/10">
-                <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
-                  <div className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-                  </div>
-                  <div className="flex flex-1 items-center justify-between rounded-md bg-white/5 px-3 py-1 font-mono text-[11px] text-white/45">
-                    <span>~/proyectos/{p.title.toLowerCase().replace(/\s+/g, "-")}</span>
-                    <span className="flex items-center gap-1.5 text-lime/80"><span className="h-1.5 w-1.5 rounded-full bg-lime" /> lanzado</span>
-                  </div>
-                </div>
-                <div className="relative aspect-[1200/550] bg-white">
-                  <AnimatePresence initial={false}>
-                    <motion.div
-                      key={p.image}
-                      initial={{ opacity: 0, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0"
-                    >
-                      <Image src={p.image} alt={`Proyecto ${p.title}`} fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-
-              {/* Barras de progreso, una por proyecto */}
-              <div className="mt-5 grid grid-cols-6 gap-2">
-                {PROJECTS.map((q, i) => (
-                  <button key={q.title} onClick={() => go(i)} aria-label={`Ver ${q.title}`} aria-current={i === index} className="group text-left">
-                    <span className="block h-[3px] overflow-hidden rounded-full bg-white/15">
-                      <span
-                        key={i === index ? `on-${tick}-${index}` : `off-${i}`}
-                        className="block h-full rounded-full bg-lime"
-                        style={{
-                          width: i < index ? "100%" : i === index ? (reduce ? "100%" : "0%") : "0%",
-                          animation: i === index && !reduce ? `exp-progress ${DURATION}ms linear forwards` : undefined,
-                          animationPlayState: paused ? "paused" : "running",
-                        }}
-                      />
-                    </span>
-                    <span className={`mt-2 hidden truncate font-mono text-[10px] uppercase tracking-wider transition-colors sm:block ${i === index ? "text-white" : "text-white/35 group-hover:text-white/70"}`}>
-                      {q.title}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <p className="relative mt-12 border-t border-white/10 pt-6 text-xs text-white/40">
-            Proyectos hechos por nuestro fundador como líder técnico o especialista web dentro de esas empresas y agencias.
-          </p>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
+
+      {/* Controles */}
+      <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between md:px-8">
+        <div className="grid flex-1 grid-cols-6 gap-2 md:max-w-xl">
+          {PROJECTS.map((q, i) => (
+            <button key={q.title} onClick={() => go(i)} aria-label={`Ver ${q.title}`} aria-current={i === index} className="group py-2 text-left">
+              <span className="block h-[3px] overflow-hidden rounded-full bg-ink/10">
+                <span
+                  key={i === index ? `on-${tick}-${index}` : `off-${i}`}
+                  className="block h-full rounded-full bg-ink"
+                  style={{
+                    width: i < index ? "100%" : i === index && reduce ? "100%" : "0%",
+                    animation: i === index && !reduce ? `exp-progress ${DURATION}ms linear forwards` : undefined,
+                    animationPlayState: paused ? "paused" : "running",
+                  }}
+                />
+              </span>
+              <span className={`mt-2 hidden truncate font-mono text-[10px] uppercase tracking-wider sm:block ${i === index ? "text-ink" : "text-ink/35 group-hover:text-ink/70"}`}>
+                {q.title}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-3">
+          <a href="https://cristiandres.com/" target="_blank" rel="noopener noreferrer" className="mr-3 inline-flex items-center gap-1.5 border-b border-ink pb-0.5 text-sm font-medium text-ink">
+            Portafolio completo <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <button onClick={() => go(index - 1)} aria-label="Proyecto anterior" className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-border transition-colors hover:ring-ink">
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <button onClick={() => go(index + 1)} aria-label="Proyecto siguiente" className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-ink-2">
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <p className="mx-auto mt-8 max-w-7xl px-5 text-xs text-muted-foreground md:px-8">
+        Proyectos hechos por nuestro fundador como líder técnico o especialista web dentro de esas empresas y agencias.
+        Las capturas muestran cada sitio como está publicado hoy.
+      </p>
     </section>
   )
 }
