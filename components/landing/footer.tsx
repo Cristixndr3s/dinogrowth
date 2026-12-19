@@ -40,10 +40,10 @@ export function Footer() {
 
           {/* Links */}
           <div className="flex items-center gap-6 text-sm text-white/50">
-            <a href="#" className="hover:text-primary transition-colors duration-300">
+            <a href="/privacidad" className="hover:text-primary transition-colors duration-300">
               Política de privacidad
             </a>
-            <a href="#" className="hover:text-primary transition-colors duration-300">
+            <a href="/terminos" className="hover:text-primary transition-colors duration-300">
               Términos de servicio
             </a>
           </div>

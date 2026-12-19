@@ -21,6 +21,7 @@ export const BRAND = {
     facebook: "https://www.facebook.com/dinogrowth/",
     instagram: "https://www.instagram.com/dinogrowth_ai/",
     linkedin: "https://www.linkedin.com/company/dinogrowth/",
+    tiktok: "https://www.tiktok.com/@dinogrowth_ai",
   },
 }
 
