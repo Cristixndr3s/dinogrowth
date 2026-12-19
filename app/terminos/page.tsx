@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Términos de servicio",
   description: "Condiciones de uso del sitio web y los servicios de Dinogrowth.",
   alternates: { canonical: "/terminos" },
+  robots: { index: false, follow: true },
 }
 
 export default function TerminosPage() {

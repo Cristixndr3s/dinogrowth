@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Política de privacidad",
   description: "Cómo Dinogrowth recoge, usa y protege tus datos personales.",
   alternates: { canonical: "/privacidad" },
+  robots: { index: false, follow: true },
 }
 
 export default function PrivacidadPage() {
