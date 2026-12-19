@@ -156,6 +156,10 @@
   0% { transform: scaleY(0.2); }
   100% { transform: scaleY(1); }
 }
+@keyframes exp-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
