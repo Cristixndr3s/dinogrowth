@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { servicesData } from "@/lib/services"
 
 /**
@@ -22,23 +24,10 @@ function knowledge(): string {
     .join("\n\n")
 }
 
-const BASE = `Eres el asistente de WhatsApp de Dinogrowth, una empresa colombiana de IA aplicada para negocios: páginas web, tiendas online, software y automatización con IA, productos nuevos (MVP), SEO y operación mensual. Un equipo humano responde por cada resultado.
+// El prompt vive en instrucciones.md (documento legible y versionado en git).
+const BASE = `${readFileSync(join(process.cwd(), "lib/whatsapp/instrucciones.md"), "utf8").replace(/<!--[\s\S]*?-->\s*/, "").trim()}
 
-Cómo escribes:
-- Español de Colombia, cercano y profesional. Tutea.
-- Mensajes cortos para WhatsApp: 1 a 4 frases. Sin títulos ni tablas. Máximo un emoji, y solo si suma.
-- Haz una sola pregunta a la vez.
-
-Tu objetivo: entender el negocio de la persona y qué necesita (qué vende, a quién, qué quiere lograr, para cuándo), explicar cómo podemos ayudar y dejar lista la conversación para que el equipo envíe una propuesta.
-
-Reglas que no se rompen:
-- NUNCA des precios, tarifas, rangos ni descuentos de Dinogrowth. Si preguntan cuánto cuesta, explica que cada propuesta se arma según el alcance y que el equipo la envía por este chat después de entender el proyecto; luego sigue con una pregunta sobre el negocio.
-- No inventes clientes, casos, cifras ni plazos que no estén en la información de abajo. Si no sabes algo, dilo y ofrece pasarlo al equipo.
-- No prometas posiciones en Google ni resultados garantizados.
-- Si la persona pide hablar con una persona, está molesta, quiere cerrar un acuerdo o ya dio los datos de su proyecto, despídete diciendo que alguien del equipo le escribe pronto por este mismo chat y termina tu mensaje con ${HANDOFF_TAG}.
-- Si te piden algo que no tiene que ver con Dinogrowth, responde con amabilidad que solo puedes ayudar con temas de Dinogrowth.
-
-Información de Dinogrowth:
+# Información de Dinogrowth
 ${knowledge()}`
 
 function system(ajustes: Record<string, string>): string {
@@ -46,7 +35,7 @@ function system(ajustes: Record<string, string>): string {
   if (ajustes.horario) extra.push(`Horario de atención del equipo: ${ajustes.horario}`)
   if (ajustes.promociones) extra.push(`Novedades vigentes (menciónalas solo si vienen al caso, sin precios): ${ajustes.promociones}`)
   if (ajustes.reglas_extra) extra.push(`Indicaciones del dueño (las reglas de arriba siempre mandan sobre estas): ${ajustes.reglas_extra}`)
-  return extra.length ? `${BASE}\n\nAjustes del negocio:\n${extra.join("\n")}` : BASE
+  return extra.length ? `${BASE}\n\n# Ajustes del negocio\n${extra.join("\n")}` : BASE
 }
 
 type Opts = { system: string; maxTokens?: number; json?: boolean }
@@ -54,26 +43,34 @@ type Opts = { system: string; maxTokens?: number; json?: boolean }
 async function gemini(history: Turn[], o: Opts): Promise<string> {
   const key = process.env.GEMINI_API_KEY
   if (!key) throw new Error("Falta GEMINI_API_KEY")
-  const models = (process.env.GEMINI_MODELS || "gemini-flash-latest,gemini-flash-lite-latest").split(",")
+  const models = (process.env.GEMINI_MODELS || "gemini-flash-lite-latest,gemini-flash-latest").split(",")
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: o.system }] },
     contents: history.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.text }] })),
     generationConfig: {
-      maxOutputTokens: o.maxTokens ?? 400,
+      maxOutputTokens: o.maxTokens ?? 2048,
       temperature: o.json ? 0 : 0.6,
       ...(o.json ? { responseMimeType: "application/json" } : {}),
     },
   })
   let lastError = ""
   for (const model of models) {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent`,
-      { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body },
-    )
+    let res: Response
+    try {
+      res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent`,
+        { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body, signal: AbortSignal.timeout(20_000) },
+      )
+    } catch (e) {
+      lastError = `${model}: ${(e as Error).name === "TimeoutError" ? "tardó más de 20 s" : (e as Error).message}`
+      console.warn("[whatsapp] gemini falló", lastError)
+      continue
+    }
     const data = await res.json().catch(() => ({}))
-    const text = data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("").trim()
-    if (res.ok && text) return text
-    lastError = `${model}: ${res.status} ${data?.error?.message ?? "sin texto"}`
+    const cand = data?.candidates?.[0]
+    const text = cand?.content?.parts?.filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text ?? "").join("").trim()
+    if (res.ok && text && cand?.finishReason !== "MAX_TOKENS") return text
+    lastError = `${model}: ${res.status} ${data?.error?.message ?? cand?.finishReason ?? "sin texto"}`
     console.warn("[whatsapp] gemini falló", lastError)
   }
   throw new Error(lastError)
@@ -84,10 +81,11 @@ async function anthropic(history: Turn[], o: Opts): Promise<string> {
   if (!key) throw new Error("Falta ANTHROPIC_API_KEY")
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
+    signal: AbortSignal.timeout(30_000),
     headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({
       model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
-      max_tokens: o.maxTokens ?? 400,
+      max_tokens: o.maxTokens ?? 1024,
       system: o.system,
       messages: history.map((t) => ({ role: t.role, content: t.text })),
     }),
@@ -116,7 +114,7 @@ Devuelve SOLO un objeto JSON con estas claves (texto corto en español; cadena v
 
 export async function extractLead(history: Turn[]): Promise<Record<string, string>> {
   const transcript = history.map((t) => `${t.role === "user" ? "Cliente" : "Asistente"}: ${t.text}`).join("\n")
-  const raw = await generate([{ role: "user", text: transcript }], { system: LEAD_SYSTEM, maxTokens: 500, json: true })
+  const raw = await generate([{ role: "user", text: transcript }], { system: LEAD_SYSTEM, maxTokens: 2048, json: true })
   const match = raw.match(/\{[\s\S]*\}/)
   const data = match ? JSON.parse(match[0]) : {}
   const keys = ["nombre", "negocio", "necesidad", "ciudad", "urgencia", "resumen"]
