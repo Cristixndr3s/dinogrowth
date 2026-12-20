@@ -53,6 +53,7 @@ type ChangeValue = {
   contacts?: { wa_id: string; profile?: { name?: string } }[]
   messages?: IncomingMessage[]
   message_echoes?: Echo[]
+  statuses?: { id: string; status: string; recipient_id?: string; errors?: { code: number; title?: string; message?: string; error_data?: { details?: string } }[] }[]
 }
 
 export async function POST(req: Request) {
@@ -74,6 +75,12 @@ export async function POST(req: Request) {
       for (const change of entry.changes ?? []) {
         const value = change.value ?? {}
         // Coexistencia: tú respondiste desde la app de WhatsApp Business → el asistente se aparta.
+        // Avisos de entrega (enviado, entregado, leído, fallido) con el motivo cuando falla.
+        for (const st of value.statuses ?? []) {
+          const err = st.errors?.[0]
+          const detail = err ? ` error ${err.code} ${err.title ?? ""} ${err.error_data?.details ?? err.message ?? ""}` : ""
+          ;(st.status === "failed" ? console.error : console.log)(`[whatsapp] estado ${st.status} …${st.recipient_id?.slice(-4) ?? ""}${detail}`)
+        }
         for (const echo of value.message_echoes ?? []) {
           await ownerReplied(echo).catch((e) => console.error("[whatsapp] eco", e.message))
         }
