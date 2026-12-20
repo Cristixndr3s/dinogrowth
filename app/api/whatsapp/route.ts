@@ -1,5 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { NextResponse, after } from "next/server"
+import { reply } from "@/lib/whatsapp/agent"
+import { markReadAndTyping, sendText } from "@/lib/whatsapp/client"
+import { alreadySeen, handToHuman, handedToHuman, history, remember } from "@/lib/whatsapp/memory"
 
 /**
  * Webhook de WhatsApp (API de la nube de Meta).
@@ -11,6 +14,8 @@ import { NextResponse, after } from "next/server"
  * Variables de entorno (en Vercel, nunca en el código):
  *   WHATSAPP_VERIFY_TOKEN  texto que también se pega en Meta, en "Token de verificación"
  *   WHATSAPP_APP_SECRET    clave secreta de la app "Claude Agentes"
+ *   WHATSAPP_TOKEN         token del usuario del sistema (para responder)
+ *   GEMINI_API_KEY / ANTHROPIC_API_KEY + AI_PROVIDER  cerebro (ver lib/whatsapp/agent.ts)
  */
 
 export const runtime = "nodejs"
@@ -53,16 +58,53 @@ export async function POST(req: Request) {
   }
 
   after(async () => {
-    const entries = (body as { entry?: { changes?: { value?: { messages?: IncomingMessage[] } }[] }[] }).entry ?? []
+    const entries = (body as { entry?: { changes?: { value?: ChangeValue }[] }[] }).entry ?? []
     for (const entry of entries) {
       for (const change of entry.changes ?? []) {
+        const phoneNumberId = change.value?.metadata?.phone_number_id
+        if (!phoneNumberId) continue
         for (const msg of change.value?.messages ?? []) {
-          // Por ahora solo se registra. El agente se conecta en el siguiente paso.
-          console.log("[whatsapp] mensaje", msg.type, msg.id)
+          await handle(phoneNumberId, msg).catch((e) => console.error("[whatsapp] error", msg.id, e.message))
         }
       }
     }
   })
 
   return NextResponse.json({ ok: true })
+}
+
+type ChangeValue = { metadata?: { phone_number_id?: string }; messages?: IncomingMessage[] }
+
+const NOT_TEXT =
+  "Por ahora solo puedo leer mensajes de texto. ¿Me cuentas por escrito qué necesitas para tu negocio?"
+const FALLBACK =
+  "Gracias por escribirnos. En este momento no puedo responderte, pero alguien del equipo te escribe pronto por este chat."
+
+async function handle(phoneNumberId: string, msg: IncomingMessage) {
+  if (alreadySeen(msg.id)) return
+  const from = msg.from
+  console.log("[whatsapp] mensaje", msg.type, msg.id)
+
+  if (handedToHuman(from)) return
+  await markReadAndTyping(phoneNumberId, msg.id)
+
+  if (msg.type !== "text" || !msg.text?.body) {
+    await sendText(phoneNumberId, from, NOT_TEXT)
+    return
+  }
+
+  remember(from, { role: "user", text: msg.text.body.slice(0, 2000) })
+  try {
+    const { text, handoff } = await reply(history(from))
+    remember(from, { role: "assistant", text })
+    await sendText(phoneNumberId, from, text)
+    if (handoff) {
+      handToHuman(from)
+      console.log("[whatsapp] pasa a humano", from.slice(-4))
+    }
+  } catch (e) {
+    console.error("[whatsapp] el asistente falló", (e as Error).message)
+    handToHuman(from)
+    await sendText(phoneNumberId, from, FALLBACK)
+  }
 }
