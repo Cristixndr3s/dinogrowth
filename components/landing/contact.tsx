@@ -50,7 +50,7 @@ export function Contact() {
             <p className="eyebrow text-white/80">• Contacto</p>
             <h2 className="mt-4 max-w-md text-4xl font-semibold leading-[1.02] sm:text-5xl">Hablemos de tu proyecto.</h2>
             <p className="mt-5 max-w-sm text-base leading-relaxed text-white/85">
-              Cuéntanos qué necesitas y te respondemos con un precio cerrado y un plazo claro.
+              Cuéntanos qué necesitas y te respondemos con una propuesta clara y un plazo definido.
             </p>
             <a href={waLink("Hola, quiero hablar de mi proyecto con Dinogrowth.")} target="_blank" rel="noopener noreferrer" className="btn-lime mt-8 !pr-2">
               Escribir por WhatsApp

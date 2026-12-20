@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     default: 'Dinogrowth | Sitios Web con IA en Colombia — Entrega en Días',
     template: '%s | Dinogrowth',
   },
-  description: 'Agencia web con IA en Colombia. Creamos sitios web, tiendas online y software en 3 a 7 días desde $600.000 COP. Más rápido que una agencia, más profesional que un freelancer.',
+  description: 'Agencia web con IA en Colombia. Creamos sitios web, tiendas online y software en 3 a 7 días. Más rápido que una agencia, más profesional que un freelancer.',
   keywords: [
     'agencia web colombia',
     'diseño web colombia',
@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     url: 'https://dinogrowth.com',
     siteName: 'Dinogrowth',
     title: 'Tu sitio web profesional listo en días — Dinogrowth Colombia',
-    description: 'Sitios web, e-commerce y software con IA desde $600.000 COP. Entrega en 3 a 7 días. Sin agencias lentas, sin freelancers improvisados.',
+    description: 'Sitios web, e-commerce y software con IA. Entrega en 3 a 7 días. Sin agencias lentas, sin freelancers improvisados.',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Dinogrowth — Sitios web con IA en Colombia' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Tu sitio web profesional listo en días — Dinogrowth Colombia',
-    description: 'Sitios web, e-commerce y software con IA desde $600.000 COP. Entrega en 3 a 7 días. Sin agencias lentas, sin freelancers improvisados.',
+    description: 'Sitios web, e-commerce y software con IA. Entrega en 3 a 7 días. Sin agencias lentas, sin freelancers improvisados.',
     images: ['/og-image.jpg'],
   },
   icons: {

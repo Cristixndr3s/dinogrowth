@@ -2,19 +2,19 @@ import type { Metadata } from 'next'
 import { Header } from "@/components/landing/header"
 
 export const metadata: Metadata = {
-  title: 'Dinogrowth | Sitios Web Profesionales en Días con IA — Desde $600k',
-  description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software en 3 a 7 días usando IA. Para pymes y emprendedores en Colombia. Desde $600.000 COP.',
+  title: 'Dinogrowth | Sitios Web Profesionales con IA en Colombia',
+  description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software con IA, para pymes y emprendedores en Colombia. Rápido, medible y 100% tuyo.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Tu sitio web profesional listo en días — Dinogrowth Colombia',
-    description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software en 3 a 7 días usando IA. Para pymes y emprendedores en Colombia. Desde $600.000 COP.',
+    description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software con IA, para pymes y emprendedores en Colombia. Rápido, medible y 100% tuyo.',
     url: 'https://dinogrowth.com',
     images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Tu sitio web profesional listo en días — Dinogrowth Colombia',
-    description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software en 3 a 7 días usando IA. Para pymes y emprendedores en Colombia. Desde $600.000 COP.',
+    description: 'Diseñamos y desarrollamos tu sitio web, tienda online o software con IA, para pymes y emprendedores en Colombia. Rápido, medible y 100% tuyo.',
   },
 }
 import { Hero } from "@/components/landing/hero"

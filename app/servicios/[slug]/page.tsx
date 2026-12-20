@@ -10,7 +10,7 @@ import { ORG_ID, SERVICE_CATEGORIES, SITE_URL, breadcrumbSchema, faqSchema } fro
 const seoMeta: Record<string, { title: string; description: string }> = {
   'sitios-web': {
     title: 'Diseño de Páginas Web en Colombia en 5 Días',
-    description: 'Tu página web profesional en 5 días hábiles, desde $600.000 COP. Rápida en celular, lista para Google y con WhatsApp. El código es tuyo al 100%.',
+    description: 'Tu página web profesional en 5 días hábiles. Rápida en celular, lista para Google y con WhatsApp. El código es tuyo al 100%.',
   },
   'software-a-la-medida': {
     title: 'Software a la Medida en Colombia para Pymes',
@@ -18,7 +18,7 @@ const seoMeta: Record<string, { title: string; description: string }> = {
   },
   'ecommerce': {
     title: 'Tienda Online en Colombia con PSE, Nequi y Tarjeta',
-    description: 'Crea tu tienda online propia con pagos por PSE, Nequi y tarjeta (Wompi, Bold, PayU). Sin comisión por venta a una plataforma. Desde $600.000 COP.',
+    description: 'Crea tu tienda online propia con pagos por PSE, Nequi y tarjeta (Wompi, Bold, PayU). Sin comisión por venta a una plataforma. El código es tuyo.',
   },
   'mvp': {
     title: 'Desarrollo de MVP en Colombia en 15 a 30 Días',

@@ -23,7 +23,7 @@ export function GET() {
 
 - Sitio: ${SITE_URL}
 - País: Colombia (trabajo 100% remoto)
-- Precios: sitios web desde $600.000 COP; entrega en 3 a 7 días
+- Entrega: sitios web en 3 a 7 días
 - Contacto: ${BRAND.email} · WhatsApp ${BRAND.telephone} (${BRAND.whatsapp})
 
 ## Servicios

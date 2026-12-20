@@ -55,11 +55,11 @@ export const servicesData: Record<string, ServiceDetail> = {
     slug: "sitios-web",
     title: "Diseño de páginas web",
     h1: "Diseño de páginas web en Colombia, listas en 5 días hábiles",
-    subtitle: "Tu página web profesional, rápida y lista para recibir clientes por WhatsApp. Desde $600.000 COP. Sin sorpresas en el precio.",
+    subtitle: "Tu página web profesional, rápida y lista para recibir clientes por WhatsApp.",
     description: "Diseñamos la página web de tu negocio en 5 días hábiles: rápida en celular, preparada para Google y con botón directo a WhatsApp. El código es tuyo al 100%.",
     icon: Layout,
     intro: [
-      "Dinogrowth diseña páginas web para pequeñas y medianas empresas en Colombia. Tu sitio queda listo en 5 días hábiles, desde $600.000 COP, y el código y los accesos son tuyos al 100%.",
+      "Dinogrowth diseña páginas web para pequeñas y medianas empresas en Colombia. Tu sitio queda listo en 5 días hábiles y el código y los accesos son tuyos al 100%.",
       "Trabajamos de forma remota con negocios de Bogotá, Medellín, Cali, Barranquilla y cualquier ciudad del país. Usamos inteligencia artificial para avanzar más rápido en el diseño y los textos, y una persona revisa cada página antes de publicarla.",
       "Cada sitio sale con lo básico bien hecho: carga rápida en celular, títulos y descripciones pensados para Google, botón de WhatsApp, formulario de contacto y medición de visitas con Google Analytics.",
     ],
@@ -81,7 +81,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       title: "Cómo trabajamos tu página",
       description: "Briefing el lunes. Prototipo el miércoles. Sitio al aire el viernes.",
       points: [
-        "Textos claros que explican qué vendes, a quién y cuánto cuesta empezar.",
+        "Textos claros que explican qué vendes, a quién y cómo empezar.",
         "Diseño pensado primero para el celular, que es donde te buscan tus clientes.",
         "Botón de WhatsApp, formulario y medición de contactos desde el primer día.",
         "Estructura lista para Google: títulos, descripciones, velocidad y mapa del sitio."
@@ -127,10 +127,6 @@ export const servicesData: Record<string, ServiceDetail> = {
       }
     ],
     faqs: [
-      {
-        question: "¿Cuánto cuesta una página web con Dinogrowth?",
-        answer: "Desde $600.000 COP, según el alcance. Antes de empezar te damos el precio cerrado, sin cobros sorpresa."
-      },
       {
         question: "¿Cuánto tiempo toma hacer mi página web?",
         answer: "5 días hábiles desde que tenemos la información de tu negocio (textos básicos, logo y fotos, si las tienes)."
@@ -227,7 +223,7 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         step: "02",
         title: "Plan y alcance",
-        description: "Definimos la primera versión: qué hace, qué no hace y cuánto cuesta."
+        description: "Definimos la primera versión: qué hace, qué no hace y en cuánto tiempo sale."
       },
       {
         step: "03",
@@ -244,10 +240,6 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         question: "¿Qué es software a la medida?",
         answer: "Es un programa diseñado para los procesos específicos de tu empresa. A diferencia de un software de suscripción, hace exactamente lo que necesitas y el código es tuyo."
-      },
-      {
-        question: "¿Cuánto cuesta un software a la medida en Colombia?",
-        answer: "Depende de cuántas pantallas, usuarios e integraciones necesite. Te damos un precio cerrado después de entender el proceso; en el blog tenemos una guía con rangos de referencia del mercado."
       },
       {
         question: "¿El software será propiedad de mi empresa?",
@@ -351,10 +343,6 @@ export const servicesData: Record<string, ServiceDetail> = {
       }
     ],
     faqs: [
-      {
-        question: "¿Cuánto cuesta una tienda online en Colombia con Dinogrowth?",
-        answer: "Desde $600.000 COP, según el número de productos y funciones. Te damos un precio cerrado antes de empezar."
-      },
       {
         question: "¿Con qué pasarelas de pago trabajan?",
         answer: "Con las principales de Colombia: Wompi, Bold, PayU y Mercado Pago. Con ellas recibes pagos por PSE, Nequi y tarjetas débito y crédito."
@@ -474,10 +462,6 @@ export const servicesData: Record<string, ServiceDetail> = {
         answer: "Según la complejidad, entre 15 y 30 días para tener una versión funcional lista para usuarios."
       },
       {
-        question: "¿Cuánto cuesta desarrollar un MVP o una app en Colombia?",
-        answer: "Depende de las funciones, los tipos de usuario y las integraciones. Te damos un precio cerrado después de definir el alcance; en el blog tenemos una guía con rangos de referencia."
-      },
-      {
         question: "¿El MVP servirá cuando el negocio crezca?",
         answer: "Sí. Lo construimos con tecnología que permite agregar funciones y usuarios por etapas, sin rehacer el producto desde cero."
       },
@@ -584,10 +568,6 @@ export const servicesData: Record<string, ServiceDetail> = {
         answer: "Monitoreo, copias de seguridad, actualizaciones, revisión de velocidad, un tiempo mensual para cambios de contenido y un reporte de lo que se hizo."
       },
       {
-        question: "¿Cuánto cuesta el mantenimiento de una página web?",
-        answer: "Depende del tamaño del sitio y de cuántos cambios necesitas al mes. Te damos un plan con precio fijo mensual; en el blog tenemos una guía con lo que suele incluir y costar en Colombia."
-      },
-      {
         question: "¿Qué pasa si mi página se cae?",
         answer: "El monitoreo nos avisa y revisamos la causa para restaurarla. Si hace falta, recuperamos la última copia de seguridad."
       },
@@ -692,10 +672,6 @@ export const servicesData: Record<string, ServiceDetail> = {
       {
         question: "¿Cuánto tiempo tarda en verse el resultado?",
         answer: "El SEO es de mediano plazo. Los primeros cambios suelen notarse alrededor del tercer mes, con resultados sólidos a partir del sexto mes."
-      },
-      {
-        question: "¿Cuánto cuesta el posicionamiento web en Colombia?",
-        answer: "Depende de la competencia de tu sector, el número de ciudades y cuánto contenido se necesita. Te damos un plan mensual con precio fijo después del diagnóstico; en el blog tenemos una guía con rangos de referencia del mercado."
       },
       {
         question: "¿Garantizan el primer lugar en Google?",

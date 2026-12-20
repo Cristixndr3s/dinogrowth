@@ -219,10 +219,6 @@ export function Experience() {
         </div>
       </div>
 
-      <p className="mx-auto mt-8 max-w-7xl px-5 text-xs text-muted-foreground md:px-8">
-        Proyectos hechos por nuestro fundador como líder técnico o especialista web dentro de esas empresas y agencias.
-        Las capturas muestran cada sitio como está publicado hoy.
-      </p>
     </section>
   )
 }

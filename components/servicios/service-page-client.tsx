@@ -375,7 +375,7 @@ export function ServicePageClient({ slug, relatedPosts = [] }: { slug: string; r
         <div className="relative overflow-hidden rounded-[32px] bg-lime px-8 py-14 md:px-14 md:py-20">
           <div className="max-w-2xl">
             <h2 className="text-4xl font-semibold leading-[1.02] text-ink md:text-6xl">¿Listo para dar el siguiente paso?</h2>
-            <p className="mt-6 text-lg text-ink/75">Escríbenos por WhatsApp, cuéntanos qué necesitas y te respondemos con un precio cerrado y un plazo claro.</p>
+            <p className="mt-6 text-lg text-ink/75">Escríbenos por WhatsApp, cuéntanos qué necesitas y te respondemos con una propuesta clara y un plazo definido.</p>
             <a href="https://wa.me/573116710009?text=Hola%2C%20quiero%20hablar%20con%20un%20experto%20de%20dinogrowth."
               target="_blank" rel="noopener noreferrer" className="btn-ink mt-9 !py-4">
               <MessageSquare className="h-5 w-5" />
