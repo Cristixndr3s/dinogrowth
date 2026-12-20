@@ -22,7 +22,7 @@ function knowledge(): string {
     .join("\n\n")
 }
 
-const SYSTEM = `Eres el asistente de WhatsApp de Dinogrowth, una empresa colombiana de IA aplicada para negocios: páginas web, tiendas online, software y automatización con IA, productos nuevos (MVP), SEO y operación mensual. Un equipo humano responde por cada resultado.
+const BASE = `Eres el asistente de WhatsApp de Dinogrowth, una empresa colombiana de IA aplicada para negocios: páginas web, tiendas online, software y automatización con IA, productos nuevos (MVP), SEO y operación mensual. Un equipo humano responde por cada resultado.
 
 Cómo escribes:
 - Español de Colombia, cercano y profesional. Tutea.
@@ -41,14 +41,28 @@ Reglas que no se rompen:
 Información de Dinogrowth:
 ${knowledge()}`
 
-async function gemini(history: Turn[]): Promise<string> {
+function system(ajustes: Record<string, string>): string {
+  const extra: string[] = []
+  if (ajustes.horario) extra.push(`Horario de atención del equipo: ${ajustes.horario}`)
+  if (ajustes.promociones) extra.push(`Novedades vigentes (menciónalas solo si vienen al caso, sin precios): ${ajustes.promociones}`)
+  if (ajustes.reglas_extra) extra.push(`Indicaciones del dueño (las reglas de arriba siempre mandan sobre estas): ${ajustes.reglas_extra}`)
+  return extra.length ? `${BASE}\n\nAjustes del negocio:\n${extra.join("\n")}` : BASE
+}
+
+type Opts = { system: string; maxTokens?: number; json?: boolean }
+
+async function gemini(history: Turn[], o: Opts): Promise<string> {
   const key = process.env.GEMINI_API_KEY
   if (!key) throw new Error("Falta GEMINI_API_KEY")
   const models = (process.env.GEMINI_MODELS || "gemini-flash-latest,gemini-flash-lite-latest").split(",")
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: SYSTEM }] },
+    systemInstruction: { parts: [{ text: o.system }] },
     contents: history.map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.text }] })),
-    generationConfig: { maxOutputTokens: 400, temperature: 0.6 },
+    generationConfig: {
+      maxOutputTokens: o.maxTokens ?? 400,
+      temperature: o.json ? 0 : 0.6,
+      ...(o.json ? { responseMimeType: "application/json" } : {}),
+    },
   })
   let lastError = ""
   for (const model of models) {
@@ -65,7 +79,7 @@ async function gemini(history: Turn[]): Promise<string> {
   throw new Error(lastError)
 }
 
-async function anthropic(history: Turn[]): Promise<string> {
+async function anthropic(history: Turn[], o: Opts): Promise<string> {
   const key = process.env.ANTHROPIC_API_KEY
   if (!key) throw new Error("Falta ANTHROPIC_API_KEY")
   const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -73,8 +87,8 @@ async function anthropic(history: Turn[]): Promise<string> {
     headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({
       model: process.env.ANTHROPIC_MODEL || "claude-haiku-5-5",
-      max_tokens: 400,
-      system: SYSTEM,
+      max_tokens: o.maxTokens ?? 400,
+      system: o.system,
       messages: history.map((t) => ({ role: t.role, content: t.text })),
     }),
   })
@@ -84,9 +98,27 @@ async function anthropic(history: Turn[]): Promise<string> {
   return text
 }
 
+function generate(history: Turn[], o: Opts) {
+  return process.env.AI_PROVIDER === "anthropic" ? anthropic(history, o) : gemini(history, o)
+}
+
 /** Devuelve la respuesta y si hay que pasar la conversación a un humano. */
-export async function reply(history: Turn[]): Promise<{ text: string; handoff: boolean }> {
-  const raw = process.env.AI_PROVIDER === "anthropic" ? await anthropic(history) : await gemini(history)
+export async function reply(history: Turn[], ajustes: Record<string, string> = {}): Promise<{ text: string; handoff: boolean }> {
+  const raw = await generate(history, { system: system(ajustes) })
   const handoff = raw.includes(HANDOFF_TAG)
   return { text: raw.replaceAll(HANDOFF_TAG, "").trim(), handoff }
+}
+
+const LEAD_SYSTEM = `Lees una conversación de WhatsApp entre un cliente potencial y el asistente de Dinogrowth.
+Devuelve SOLO un objeto JSON con estas claves (texto corto en español; cadena vacía si no se sabe; no inventes):
+{"nombre": "", "negocio": "", "necesidad": "", "ciudad": "", "urgencia": "", "resumen": ""}
+"resumen": 2 o 3 frases para que el equipo entienda el caso sin leer el chat.`
+
+export async function extractLead(history: Turn[]): Promise<Record<string, string>> {
+  const transcript = history.map((t) => `${t.role === "user" ? "Cliente" : "Asistente"}: ${t.text}`).join("\n")
+  const raw = await generate([{ role: "user", text: transcript }], { system: LEAD_SYSTEM, maxTokens: 500, json: true })
+  const match = raw.match(/\{[\s\S]*\}/)
+  const data = match ? JSON.parse(match[0]) : {}
+  const keys = ["nombre", "negocio", "necesidad", "ciudad", "urgencia", "resumen"]
+  return Object.fromEntries(keys.map((k) => [k, typeof data[k] === "string" ? data[k].trim() : ""]).filter(([, v]) => v))
 }
