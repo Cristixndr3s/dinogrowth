@@ -2,7 +2,8 @@
 title: "Chatbot con IA en WhatsApp para tu negocio: qué puede hacer y qué cuesta"
 excerpt: "Un chatbot con IA puede responder preguntas, agendar citas y tomar pedidos por WhatsApp a cualquier hora. Te explicamos cuándo vale la pena, qué opciones hay y de qué depende el costo."
 date: "2026-06-11"
-readTime: "10 min"
+updated: "2026-12-21"
+readTime: "12 min"
 category: "IA para Negocios"
 image: "/images/blog/chatbot-ia-whatsapp-para-negocios.jpg"
 author: "dinogrowth"
@@ -17,6 +18,10 @@ faq:
     a: "El costo depende de cuatro cosas: la configuración inicial (entrenarlo con la información de tu negocio y conectarlo con tus sistemas), la plataforma o proveedor que lo aloja, el uso del modelo de IA según el volumen de conversaciones y las tarifas de Meta por ciertos mensajes. Responder dentro de las 24 horas después de que el cliente escribe no tiene costo de Meta; los mensajes de plantilla que tú inicias, sí."
   - q: "¿Meta permite chatbots con IA en WhatsApp?"
     a: "Sí, siempre que el bot esté al servicio de tu negocio: atender clientes, agendar, vender o dar soporte. Las políticas de Meta no permiten usar la plataforma empresarial de WhatsApp para ofrecer asistentes de IA de propósito general como producto principal."
+  - q: "¿Puedo usar el mismo número de WhatsApp Business que ya tengo?"
+    a: "Sí, es posible. Meta permite que un número siga funcionando en la app de WhatsApp Business y al mismo tiempo en la plataforma empresarial (lo llama coexistencia), de modo que el bot responde y tú puedes seguir contestando desde el celular. Para activarlo necesitas la verificación del negocio y un proveedor autorizado. Algunas funciones, como los grupos y los mensajes temporales, no pasan por el bot."
+  - q: "¿Qué necesito para conectar un chatbot a WhatsApp?"
+    a: "Un portafolio comercial de Meta con el perfil del negocio completo, un método de pago registrado en la cuenta de WhatsApp y, en la práctica, la verificación del negocio con documentos como el RUT o la Cámara de Comercio. Sin la verificación, Meta puede bloquear el envío de mensajes aunque el bot esté listo."
   - q: "¿Puede el chatbot equivocarse?"
     a: "Sí. Por eso debe responder solo con la información que tú le das, tener instrucciones claras de qué no hacer (por ejemplo, no prometer descuentos ni fechas) y pasar a una persona cuando no sabe la respuesta o el cliente lo pide."
 ---
@@ -90,6 +95,21 @@ El modelo de IA cobra según la cantidad de texto que procesa. Con volúmenes de
 
 Meta cobra por los **mensajes de plantilla** que tu negocio envía para iniciar una conversación o hacer seguimiento (marketing, recordatorios, confirmaciones). **Responder a un cliente dentro de las 24 horas después de su último mensaje no tiene costo de Meta.** Las tarifas varían por país y tipo de mensaje; revisa la página oficial de precios de WhatsApp Business.
 
+Al configurar la cuenta, Meta indica que cada número tiene **1.000 mensajes de servicio gratis al mes** para responder a los clientes que te escriben. Para la mayoría de pymes, eso cubre la atención diaria.
+
+## Lo que necesitas antes de conectarlo (lo aprendimos montando el nuestro)
+
+En diciembre de 2026 pusimos en marcha el asistente de IA de Dinogrowth en WhatsApp. La parte técnica (el bot, la memoria de conversaciones, el paso a una persona) quedó lista en días. Lo que más tiempo tomó fue lo administrativo de Meta:
+
+| Requisito | Para qué | Cuánto tarda |
+|---|---|---|
+| **Portafolio comercial completo** (nombre legal, país, sitio web) | Sin estos datos, Meta bloquea los envíos | Minutos |
+| **Método de pago en la cuenta de WhatsApp** | Meta lo exige aunque solo respondas mensajes gratuitos | Minutos (puede hacer una retención temporal en la tarjeta) |
+| **Verificación del negocio** | Sin ella, la cuenta puede quedar bloqueada para enviar, incluso en pruebas | Días: piden RUT o Cámara de Comercio y un comprobante de dirección |
+| **Decidir el número** | Usar el mismo de la app (coexistencia) o uno nuevo solo para el bot | Depende de la opción |
+
+Consejo: **empieza la verificación del negocio el primer día.** Es lo único que no se puede acelerar. Y antes de conectar nada, escribe las instrucciones del asistente; te dejamos una plantilla en [cómo escribir las instrucciones de un asistente de IA para WhatsApp](/blog/instrucciones-asistente-ia-whatsapp).
+
 ## Cómo saber si te conviene
 
 Un chatbot vale la pena si se cumplen al menos dos de estas:
@@ -105,7 +125,7 @@ Si no se cumple ninguna, empieza por organizar tus respuestas rápidas en la app
 ## Cómo implementarlo sin dolores de cabeza
 
 1. **Lista las 20 preguntas más frecuentes** y sus respuestas correctas.
-2. **Define qué puede hacer el bot y qué no.**
+2. **Define qué puede hacer el bot y qué no** ([plantilla de instrucciones](/blog/instrucciones-asistente-ia-whatsapp)).
 3. **Empieza con un alcance pequeño** (preguntas frecuentes y agenda) y amplía después.
 4. **Revisa las conversaciones** las primeras semanas y corrige respuestas.
 5. **Mide:** mensajes atendidos, citas agendadas, conversaciones pasadas a una persona.
