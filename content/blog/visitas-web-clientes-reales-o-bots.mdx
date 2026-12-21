@@ -1,0 +1,110 @@
+---
+title: "¿Tus visitas son clientes reales o bots? Cómo saberlo en Google Analytics"
+excerpt: "Si tus visitas subieron de golpe pero nadie te escribe, puede que no sean personas. Las 6 señales para detectar bots y tráfico propio en Google Analytics 4, y cómo filtrarlos para ver tus números reales."
+date: "2026-12-14"
+readTime: "9 min"
+category: "Presencia Digital"
+image: "/images/blog/visitas-web-clientes-reales-o-bots.jpg"
+author: "dinogrowth"
+authorRole: "Agencia Digital IA"
+featured: false
+faq:
+  - q: "¿Google Analytics cuenta las visitas de bots?"
+    a: "Google Analytics 4 excluye automáticamente el tráfico de bots y arañas conocidos, pero no todos. Algunos programas automáticos se comportan como navegadores reales y terminan contados como usuarios. Por eso conviene revisar señales como el tiempo de interacción, el país y la fuente."
+  - q: "¿Cómo sé si una visita es un bot?"
+    a: "Desconfía de las visitas con cero o casi cero segundos de interacción, que solo ven una página, que llegan de países donde no tienes clientes, que entran como tráfico directo en picos repentinos o que tienen la ciudad como (not set). Una sola señal no prueba nada; varias juntas sí."
+  - q: "¿Cómo excluyo mis propias visitas de Google Analytics?"
+    a: "En Administrar, dentro de la configuración del flujo de datos web, define una regla de tráfico interno con la dirección IP de tu oficina o tu casa. Luego, en Filtros de datos, activa el filtro de tráfico interno. Desde ese momento tus visitas dejan de contarse en los informes."
+  - q: "¿Qué métrica muestra mejor si las visitas son de calidad?"
+    a: "Más que el número de usuarios, mira las sesiones con interacción, el tiempo medio de interacción y, sobre todo, los eventos clave: clics al WhatsApp, formularios enviados y llamadas. Una visita que termina en contacto es la única que paga las cuentas."
+---
+
+Abres Google Analytics y la gráfica se disparó: el doble de visitas que el mes pasado, o diez veces más. Te alegras… hasta que miras WhatsApp y nadie nuevo te escribió.
+
+Antes de celebrar (o de preocuparte), revisa **quién** te está visitando. Una parte de las visitas puede ser de programas automáticos, revisiones de las redes sociales o tú mismo probando tu página.
+
+> **Respuesta rápida:** para saber si tus visitas son reales, revisa en Google Analytics 4 el **tiempo de interacción** (los bots suelen quedarse 0 a 10 segundos), el **país** (visitas de países donde no tienes clientes), la **fuente** (picos de tráfico directo sin explicación) y la **tasa de interacción**. Excluye tus propias visitas con un filtro de tráfico interno por IP. Y mide lo que importa: clics al WhatsApp, formularios y llamadas, no solo usuarios.
+
+## Lo que vimos en nuestra propia web
+
+Cuando revisamos el Analytics de dinogrowth.com en diciembre, el número de usuarios del último mes se había multiplicado por diez frente al mes anterior. Al mirar el detalle, la historia era otra:
+- **La mayoría de usuarios venía de Estados Unidos, China, Brasil, Suecia e India**, países donde no tenemos clientes, con visitas de menos de 15 segundos.
+- **Una parte llegaba desde Facebook** justo los días en que publicamos posts, también con tiempos de casi cero segundos.
+- **Las visitas largas desde Colombia en tráfico directo** eran, en buena parte, nuestras: estábamos rediseñando la web y la abríamos decenas de veces al día.
+- **Varios de los clics al botón de WhatsApp** eran pruebas nuestras.
+
+El tráfico realmente valioso era mucho menor: personas que llegaban desde Google en Colombia y se quedaban varios minutos leyendo. Ese es el número que hay que hacer crecer.
+
+## Las 6 señales de que una visita no es un cliente
+
+| Señal | Dónde verla en GA4 | Qué sospechar |
+|---|---|---|
+| **0 a 10 segundos de interacción** | Informes → Adquisición, columna "Tiempo medio de interacción" | Bots o rebotes inmediatos |
+| **Países donde no vendes** | Informes → Usuario → Datos demográficos → País | Bots, revisiones automáticas |
+| **Picos de tráfico directo** sin una campaña que lo explique | Adquisición de tráfico → Grupo de canales "Direct" | Bots o tus propias visitas |
+| **Ciudad "(not set)"** en muchas visitas | Datos demográficos → Ciudad | Tráfico automático o con ubicación oculta |
+| **Una página vista por sesión, siempre la misma** | Interacción → Páginas y pantallas | Comprobaciones automáticas de disponibilidad |
+| **Tasa de interacción muy baja** en una fuente concreta | Adquisición → columna "Tasa de interacción" | Esa fuente trae poco valor real |
+
+Una sola señal no prueba nada: un cliente real también puede salir rápido. **Varias señales juntas en el mismo grupo de visitas** sí indican que no son personas interesadas.
+
+## De dónde salen las visitas que no son clientes
+
+- **Bots y rastreadores** que recorren internet. GA4 excluye automáticamente los bots conocidos, pero no todos.
+- **Revisiones automáticas de redes sociales:** cuando compartes un enlace o haces un anuncio, las plataformas pueden visitar la página para generar la vista previa o revisarla.
+- **Herramientas de monitoreo y SEO** que miden la velocidad o revisan si tu web está en línea.
+- **Tú y tu equipo** probando la web, revisando cambios o mostrándola a alguien.
+- **Tu agencia o desarrollador** trabajando en el sitio.
+
+## Cómo excluir tus propias visitas
+
+Es lo primero que conviene hacer, porque es el error más común en negocios pequeños:
+
+1. Busca la IP de tu casa u oficina (escribe "cuál es mi IP" en Google).
+2. En GA4, entra a **Administrar → Flujos de datos → tu web → Configurar los ajustes de etiqueta → Definir tráfico interno**.
+3. Crea una regla con tu IP y el valor de tráfico **internal**.
+4. Ve a **Administrar → Configuración de datos → Filtros de datos**, abre el filtro **Tráfico interno** y cámbialo de "Probando" a **Activo**.
+
+Ten en cuenta que muchas conexiones de internet en casa cambian de IP de vez en cuando, y que el filtro no aplica a tus visitas desde el celular con datos móviles. Revisa la regla cada cierto tiempo.
+
+## Cómo ver solo el tráfico que importa
+
+No necesitas eliminar cada bot. Necesitas mirar los números correctos:
+
+| En vez de mirar… | Mira… |
+|---|---|
+| Usuarios totales | **Sesiones con interacción** |
+| Páginas vistas | **Tiempo medio de interacción** por fuente |
+| Visitas de todos los países | **Visitas de los países donde vendes** |
+| El total del mes | **Eventos clave:** clics al WhatsApp, formularios, llamadas |
+
+Una forma práctica: en el informe de Adquisición de tráfico, agrega un filtro por país (por ejemplo, solo Colombia o los países donde vendes) y ordena por sesiones con interacción. Ahí está tu tráfico real.
+
+Si todavía no mides los contactos, empieza por ahí: lo explicamos en [cómo saber cuántos clientes te llegan por la web](/blog/como-saber-cuantos-clientes-te-llegan-por-la-web) y en [las métricas de Google Analytics 4 que importan](/blog/google-analytics-4-metricas-que-importan).
+
+## Etiqueta los enlaces que compartes
+
+Para saber cuántas personas reales llegan desde un post, una campaña o tu biografía de Instagram, agrega parámetros UTM a los enlaces. Por ejemplo:
+
+`https://tuweb.com/?utm_source=instagram&utm_medium=social&utm_campaign=post-diciembre`
+
+En Analytics verás esas visitas separadas, con su tiempo de interacción y sus contactos. Así sabes qué publicación trajo clientes y cuál solo trajo bots.
+
+## Cruza con Search Console
+
+Google Search Console muestra cuántas veces apareciste en Google y cuántos clics recibiste, contados por Google y no por tu web. Si Analytics dice que las visitas se multiplicaron pero Search Console muestra los mismos clics de siempre, el aumento no vino de Google. Te enseñamos a usarlo en [Google Search Console para dueños de negocio](/blog/google-search-console-guia-duenos-de-negocio).
+
+## Checklist mensual de 15 minutos
+
+- [ ] El filtro de tráfico interno está activo y tu IP está al día.
+- [ ] Revisas visitas por país y fuente, no solo el total.
+- [ ] Comparas el tiempo de interacción de cada fuente.
+- [ ] Cuentas los eventos clave: WhatsApp, formularios, llamadas.
+- [ ] Cruzas los clics de Google con Search Console.
+- [ ] Los enlaces de redes y anuncios llevan UTM.
+
+## ¿Revisamos tus números?
+
+Si no sabes cuántos clientes reales te trae tu web, te ayudamos a configurar Analytics, filtrar el tráfico que no sirve y medir los contactos. Conoce nuestro servicio de [operación y mejora mensual](/servicios/webmaster).
+
+**[Revisar mi Analytics →](https://wa.me/573116710009?text=Hola%2C%20quiero%20saber%20cu%C3%A1ntos%20clientes%20reales%20me%20trae%20mi%20p%C3%A1gina%20web)**
