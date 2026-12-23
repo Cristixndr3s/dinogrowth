@@ -11,3 +11,4 @@ Fotos libres (CC0 / dominio público) tomadas de Wikimedia Commons. Recortadas a
 | /images/blog/vender-servicios-mercado-hispano-desde-colombia.jpg | [Map with colorful pins (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Map_with_colorful_pins_(Unsplash).jpg) | CC0 |
 | /images/blog/citas-y-reservas-automaticas-whatsapp-ia.jpg | [Monthly schedule (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Monthly_schedule_(Unsplash).jpg) | CC0 |
 | /images/blog/instrucciones-asistente-ia-whatsapp.jpg | [Man writing while using his laptop 2.jpg](https://commons.wikimedia.org/wiki/File:Man_writing_while_using_his_laptop_2.jpg) | CC0 |
+| /images/blog/claude-opus-5-6-que-cambia-para-tu-negocio.jpg | [Keyboard Warrior (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Keyboard_Warrior_(Unsplash).jpg) | CC0 |
